@@ -145,3 +145,45 @@ def test_scanner_smoke_all_transforms_and_cli_blindspots(tmp_path: Path) -> None
     h_sort = next(h for h in hits if h["series_id"] == "net_new_sorted")
     assert h_sort["engine"] == "r_mt19937_rnorm" and h_sort["seed"] == 7 and h_sort["transform"] == "sorted"
     assert h_sort["p_adj"] < 1e-12
+
+
+def test_open_registry_schema_and_guards(tmp_path: Path) -> None:
+    from scripts import verify_registry as reg
+
+    # 1. Production registry passes cleanly and REGISTRY.md is byte-for-byte in sync
+    entries, errors = reg.load_and_validate_entries()
+    assert errors == [], f"Unexpected registry errors: {errors}"
+    assert len(entries) >= 8
+    rendered = reg.render_registry_markdown(entries)
+    assert (PROJECT_ROOT / "REGISTRY.md").read_text(encoding="utf-8") == rendered
+
+    # 2. Negative controls: duplicate DOI, weak p_adj, missing recipe, and non-neutral framing are rejected
+    bad_dir = tmp_path / "entries"
+    bad_dir.mkdir()
+    sample = dict(entries[0])
+    sample["slug"] = "10_9999_test_bad_one"
+    sample["doi"] = "10.9999/test.dup"
+    sample["pmcid"] = None
+    sample["log10_p_adj"] = -5.0  # fails <= -12.0 threshold
+    (bad_dir / f"{sample['slug']}.json").write_text(json.dumps(sample), encoding="utf-8")
+
+    dup = dict(entries[0])
+    dup["slug"] = "10_9999_test_bad_two"
+    dup["doi"] = "10.9999/test.dup"
+    dup["pmcid"] = None
+    dup["recipe_path"] = "recipes/does_not_exist.py"
+    dup["notes"] = "Allegation of deliberate fraud in this synthetic negative test."
+    (bad_dir / f"{dup['slug']}.json").write_text(json.dumps(dup), encoding="utf-8")
+
+    dup2 = dict(entries[0])
+    dup2["slug"] = "10_9999_test_bad_three"
+    dup2["doi"] = "10.9999/test.dup"
+    dup2["pmcid"] = None
+    (bad_dir / f"{dup2['slug']}.json").write_text(json.dumps(dup2), encoding="utf-8")
+
+    _, bad_errors = reg.load_and_validate_entries(entries_dir=bad_dir)
+    joined = "\n".join(bad_errors)
+    assert "log10_p_adj" in joined or "-12" in joined
+    assert "duplicate DOI" in joined
+    assert "does not exist" in joined
+    assert "prohibited non-neutral term" in joined

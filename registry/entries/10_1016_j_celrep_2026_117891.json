@@ -1,0 +1,31 @@
+{
+  "slug": "10_1016_j_celrep_2026_117891",
+  "doi": "10.1016/j.celrep.2026.117891",
+  "pmcid": "PMC13652110",
+  "title": "Apoptosis inhibition reprograms alveolar myofibroblasts toward ductal myofibroblasts",
+  "journal": "Cell Reports",
+  "published_date": "2026-09-22",
+  "discovered_by": "Blacklight",
+  "discovered_source_url": "https://blacklight.science/posts/papers-report-rng-data/",
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "python_random_random",
+  "seeds": [77, 42, 99, 55, 31],
+  "exact_matched_cells": 593,
+  "max_abs_err": 0.00493,
+  "log10_p_adj": -273.5426,
+  "affected_file": "NIHMS2212242-supplement-2.xlsx",
+  "affected_sheets_or_columns": [
+    "Fig. 2H_right: Mut2 NEG slice [32:152] (117/120 exact, 7 capped at 4.2, seed=77)",
+    "Fig. 2H_right: Mut1 NEG slice [11:130] (119/119 exact, seed=42)",
+    "Fig. 2H_right: Mut1 POS slice [25:144] (119/119 exact, seed=99)",
+    "Fig. 2H_right: Mut2 POS slice [33:152] (119/119 exact, seed=55)",
+    "Fig. 2H_right: Mut3 POS slice [32:151] (119/119 exact, seed=31)"
+  ],
+  "recipe_path": "recipes/10_1016_j_celrep_2026_117891.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13652110.1/NIHMS2212242-supplement-2.xlsx",
+  "source_file_sha256": "1301d0466036967e90d11dcec2bce0464b8f305a3c828afdc90b9c6f8be141a1",
+  "exact_formula": "np.round(np.clip(a * np.array([random.Random(seed).random() for _ in range(N)]) + b, lo, hi), 2)",
+  "transforms": ["raw", "clipped", "partial_column"],
+  "notes": "Independently reproduced blindly in our Cold Instrument Audit (src/cold_audit.py) from PMC OA S3 supplement 2. Reproduces Blacklight's reported Mut2 NEG partial column (seed=77, 120 values with 7 capped at 4.2, log10_p_adj=-247.26) plus four additional partial columns on Fig. 2H_right (Mut1 NEG seed=42, Mut1 POS seed=99 log10_p_adj=-273.54, Mut2 POS seed=55, Mut3 POS seed=31), totaling 593/596 exact 2-decimal matches (596/596 within 0.01); Crossref reports no correction or retraction notice at verification."
+}

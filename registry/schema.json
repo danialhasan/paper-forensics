@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:prng-forensics:registry:entry:v1",
+  "title": "PRNG Forensics Open Registry Entry",
+  "description": "Schema for an independently reproduced record of undisclosed computer-generated pseudorandom number generator (PRNG) sequences in a published scientific article's supplementary data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "doi",
+    "pmcid",
+    "title",
+    "journal",
+    "published_date",
+    "discovered_by",
+    "discovered_source_url",
+    "independently_verified_date",
+    "prng_engine",
+    "seeds",
+    "exact_matched_cells",
+    "max_abs_err",
+    "log10_p_adj",
+    "affected_file",
+    "affected_sheets_or_columns",
+    "recipe_path",
+    "disclosure_status",
+    "notes"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+      "description": "Filesystem-safe unique identifier matching the entry filename (<slug>.json), derived from the normalized DOI."
+    },
+    "doi": {
+      "type": "string",
+      "pattern": "^10\\.[0-9]{4,9}/[^\\s]+$",
+      "description": "Canonical Digital Object Identifier (DOI) without URL prefix (for example, '10.1038/s42003-026-10749-0')."
+    },
+    "pmcid": {
+      "type": ["string", "null"],
+      "pattern": "^PMC[0-9]+$",
+      "description": "PubMed Central identifier if indexed in PMC, otherwise null."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Published article title verified from Crossref or primary publisher metadata."
+    },
+    "journal": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Published journal name."
+    },
+    "published_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+      "description": "Publication date in ISO 8601 format (YYYY-MM-DD, YYYY-MM, or YYYY)."
+    },
+    "discovered_by": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Original discoverer or project credit (for example, 'prng-forensics', 'Blacklight', or community contributor handle)."
+    },
+    "discovered_source_url": {
+      "type": ["string", "null"],
+      "pattern": "^https?://[^\\s]+$",
+      "description": "Public URL where the finding was originally reported (for example, Blacklight post, PubPeer thread, or X/Twitter post), or null for direct discoveries originating in this repository."
+    },
+    "independently_verified_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Date (YYYY-MM-DD, UTC) when the mathematical PRNG match and primary-source non-disclosure check were independently reproduced."
+    },
+    "prng_engine": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$",
+      "description": "Primary PRNG engine identifier matching src/generators.py (for example, 'numpy_mt19937_randn', 'numpy_pcg64_normal', 'matlab_mt19937_randn', 'r_mt19937_rnorm', 'python_random_random', 'torch_cpu_randn', 'java_random_double')."
+    },
+    "seeds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "description": "Deterministic integer seed(s) verified to reproduce the published cells."
+    },
+    "exact_matched_cells": {
+      "type": "integer",
+      "minimum": 12,
+      "description": "Total number of published numeric cells independently verified to match the reconstructed PRNG stream."
+    },
+    "max_abs_err": {
+      "type": "number",
+      "minimum": 0.0,
+      "description": "Maximum absolute residual across the verified exact-match headline cells (after accounting for published decimal rounding or IEEE-754 serialization)."
+    },
+    "log10_p_adj": {
+      "type": "number",
+      "maximum": -12.0,
+      "description": "Base-10 logarithm of the conservative Bonferroni look-elsewhere adjusted two-sided Student-t p-value for the headline series (must satisfy log10_p_adj <= -12.0, i.e., p_adj <= 1e-12)."
+    },
+    "affected_file": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Filename of the published supplementary data file containing the reproduced PRNG sequences."
+    },
+    "affected_sheets_or_columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "List of affected spreadsheet sheets, columns, or row ranges."
+    },
+    "recipe_path": {
+      "type": "string",
+      "pattern": "^recipes/[a-z0-9_]+\\.py$",
+      "description": "Repository-relative path to the standalone 1-command Python proof script that downloads the primary file and prints 'VERDICT: PASS'."
+    },
+    "disclosure_status": {
+      "type": "string",
+      "enum": [
+        "undisclosed_at_verification",
+        "authors_and_journal_notified",
+        "pubpeer_posted",
+        "expression_of_concern",
+        "corrected",
+        "retracted"
+      ],
+      "description": "Current verified disclosure or post-publication record status."
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Strictly factual, neutral summary of exact formulas, scope of matched cells, and primary-source disclosure verification. Must make no claims regarding author intent."
+    },
+    "source_data_url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s]+$",
+      "description": "Optional canonical public download URL for the primary published data file."
+    },
+    "source_file_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16,64}$",
+      "description": "Optional SHA-256 hex digest (full 64 chars or 16-char prefix) of the primary published data file."
+    },
+    "exact_formula": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Optional concise headline mathematical formula reproducing the verified series."
+    },
+    "transforms": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "raw",
+          "replicate_diff",
+          "curve_noise",
+          "sorted",
+          "clipped",
+          "partial_column",
+          "subsegment",
+          "row_oriented"
+        ]
+      },
+      "description": "Optional list of structural or mathematical transform tags observed in the matched series."
+    },
+    "pubpeer_url": {
+      "type": ["string", "null"],
+      "pattern": "^https://pubpeer\\.com/[^\\s]+$",
+      "description": "Optional PubPeer discussion URL if posted."
+    },
+    "notice_url": {
+      "type": ["string", "null"],
+      "pattern": "^https?://[^\\s]+$",
+      "description": "Optional URL to a published correction, expression of concern, or retraction notice."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "10_1038_s42003_026_10749_0",
+  "doi": "10.1038/s42003-026-10749-0",
+  "pmcid": "PMC13788032",
+  "title": "Tp53/HIF1α co-synergistically promotes CRMP4 expression via promoter-proximal interactions in colorectal cancer",
+  "journal": "Communications Biology",
+  "published_date": "2026-08-15",
+  "discovered_by": "prng-forensics",
+  "discovered_source_url": null,
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "numpy_mt19937_randn",
+  "seeds": [42, 123, 21, 7],
+  "exact_matched_cells": 1820,
+  "max_abs_err": 9.592e-14,
+  "log10_p_adj": -2808.6076,
+  "affected_file": "42003_2026_10749_MOESM3_ESM.xlsx",
+  "affected_sheets_or_columns": [
+    "s7d: Integrated_Optical_Density_of_HIF1a, Integrated_Optical_Density_of_CRMP4 (440/440 exact, seed=42)",
+    "5d: Negative/Positive PBR1/4, PBR2/4, PBR3/4, PBR2/3 (800/800 exact, seed=123)",
+    "5e: Integrated_Optical_Density_of_HIF1a (180/180 exact, seed=42)",
+    "5f: Integrated_Optical_Density_of_HIF1a (220/220 exact, seed=21)",
+    "s7e: Integrated_Optical_Density_of_HIF1a (180/180 raw exact) and CRMP4 (180-pt curve_noise diff2, seed=7)"
+  ],
+  "recipe_path": "recipes/10_1038_s42003_026_10749_0.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13788032.1/42003_2026_10749_MOESM3_ESM.xlsx",
+  "source_file_sha256": "dbb279643963533e",
+  "exact_formula": "np.clip(10.0 * np.random.RandomState(42).randn(440)[220:440] + 50.0, 20.0, 80.0)",
+  "transforms": ["raw", "clipped", "curve_noise"],
+  "notes": "1,820/1,820 exact raw cells across 5 sheets (max_abs_err=9.592e-14 on s7d; 0.0 on 5d, 5e, 5f, s7e) plus a 180-point curve_noise match on s7e CRMP4 (diff2 r=0.9982, log10_p_adj=-97.4). Full PMC JATS XML, Methods, Supplementary Fig. 7 caption, and MOESM2 present these values as QuPath single-cell immunohistochemistry optical density measurements from 100 colorectal cancer specimens with zero disclosure of PRNG generation at verification."
+}

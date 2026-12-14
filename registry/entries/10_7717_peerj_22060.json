@@ -1,0 +1,31 @@
+{
+  "slug": "10_7717_peerj_22060",
+  "doi": "10.7717/peerj.22060",
+  "pmcid": "PMC13863887",
+  "title": "Correlates of children's objectively measured physical activity within the family context: the role of parental behaviours",
+  "journal": "PeerJ",
+  "published_date": "2026-12-10",
+  "discovered_by": "prng-forensics",
+  "discovered_source_url": null,
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "numpy_mt19937_randn",
+  "seeds": [500, 540],
+  "exact_matched_cells": 607,
+  "max_abs_err": 5.4e-13,
+  "log10_p_adj": -2802.9776,
+  "affected_file": "peerj-14-22060-s001.xlsx",
+  "affected_sheets_or_columns": [
+    "Sheet1: Child.LPA.Total (203/203 exact, seed=500, offset 2030:2233)",
+    "Sheet1: Sleep (203/203 exact clipped to [5.0, 12.0], seed=500, offset 3248:3451)",
+    "Sheet1: Commute_Time_Minutes rows 2..202 (201/201 exact integer floor-clipped, wide seed=540, offset 1257:1458)",
+    "Sheet1: Parent.MVPA.weekday (203-pt curve_noise diff2, seed=500, offset 0:203)",
+    "Sheet1: Parent.MVPA.weekend (203-pt curve_noise diff2, seed=500, offset 203:406)"
+  ],
+  "recipe_path": "recipes/10_7717_peerj_22060.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13863887.1/peerj-14-22060-s001.xlsx",
+  "source_file_sha256": "6de3441a91a0d892",
+  "exact_formula": "25.0 * np.random.RandomState(500).randn(2233)[2030:2233] + 120.0",
+  "transforms": ["raw", "clipped", "curve_noise"],
+  "notes": "607/607 exact raw cells across Child.LPA.Total (max_abs_err=5.4e-13), Sleep (max_abs_err=5.329e-15), and wide-seed Commute_Time_Minutes (seed=540, max_abs_err=0.0), plus two 203-point curve_noise matches on Parent.MVPA.weekday (diff2 r=0.99999993, log10_p_adj=-339.2) and Parent.MVPA.weekend (diff2 r=0.99952, log10_p_adj=-142.5). Full PMC JATS XML, codebook, OSF project, and Zenodo R script present the workbook as raw ActiGraph GT3X+ accelerometer measurements from 203 child-parent dyads with zero disclosure of PRNG generation at verification."
+}

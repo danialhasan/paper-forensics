@@ -1,0 +1,27 @@
+{
+  "slug": "10_1038_s42003_026_10420_8",
+  "doi": "10.1038/s42003-026-10420-8",
+  "pmcid": "PMC13796929",
+  "title": "Large language model consensus substantially improves the cell type annotation accuracy for scRNA-seq data",
+  "journal": "Communications Biology",
+  "published_date": "2026-06-08",
+  "discovered_by": "prng-forensics",
+  "discovered_source_url": null,
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "numpy_mt19937_randn",
+  "seeds": [42],
+  "exact_matched_cells": 600,
+  "max_abs_err": 0.0,
+  "log10_p_adj": -261.5126,
+  "affected_file": "42003_2026_10420_MOESM4_ESM.xlsx",
+  "affected_sheets_or_columns": [
+    "Figure 2a Data: Accuracy across Number_of_LLMs=1..6 (600/600 rows, z42[0:600])"
+  ],
+  "recipe_path": "recipes/10_1038_s42003_026_10420_8.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13796929.1/42003_2026_10420_MOESM4_ESM.xlsx",
+  "source_file_sha256": "f97526a4b614ae4b",
+  "exact_formula": "np.round(np.clip(mean_k + (ci_width_k / 1.35) * np.random.RandomState(42).randn(600)[(k-1)*100:k*100], lo_k, hi_k), 4)",
+  "transforms": ["raw", "clipped", "subsegment"],
+  "notes": "600/600 exact 4-decimal cells (max_abs_err=0.0) across all six stacked ensemble configurations (Number_of_LLMs=1..6) generated from one continuous RandomState(42).randn(600) stream; detected blindly via partial-column [500:600] sub-windowing. Full PMC JATS XML, Transparent Peer Review (MOESM1), MOESM2/MOESM3, and linked GitHub README describe Figure 2a as 100 independent LLM runs on Tabula Sapiens with zero disclosure of PRNG generation; the workbook Table of Contents tags Figure 4a Data as '- ACTUAL DATA' while leaving Figure 2a Data untagged."
+}

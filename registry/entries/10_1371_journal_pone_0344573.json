@@ -1,0 +1,27 @@
+{
+  "slug": "10_1371_journal_pone_0344573",
+  "doi": "10.1371/journal.pone.0344573",
+  "pmcid": "PMC12965564",
+  "title": "Assessing lactate stability at the minimum lactate steady state velocity in male trained middle-distance runners",
+  "journal": "PLOS One",
+  "published_date": "2026-03-06",
+  "discovered_by": "Blacklight",
+  "discovered_source_url": "https://blacklight.science/posts/papers-report-rng-data/",
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "numpy_mt19937_randn",
+  "seeds": [42],
+  "exact_matched_cells": 315,
+  "max_abs_err": 5.116e-13,
+  "log10_p_adj": -187.2951,
+  "affected_file": "MLSS-Full Data.xlsx",
+  "affected_sheets_or_columns": [
+    "Sheet1: all 21 physiological measurement columns (VO2_3000 through Lactate-30min, 15 rows each = 315/315 exact)"
+  ],
+  "recipe_path": "recipes/10_1371_journal_pone_0344573.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://zenodo.org/api/records/17702665/files/MLSS-Full%20Data.xlsx/content",
+  "source_file_sha256": "5563e24001141846fafda7b7ae9c8d0ba00911da99d804a9f1c3cf6c24017281",
+  "exact_formula": "3.58 + 0.25 * np.random.RandomState(42).randn(15) (headline VO2_3000; 21 sequential 15-row blocks across 315 cells)",
+  "transforms": ["raw"],
+  "notes": "Independently reproduced blindly in our Cold Instrument Audit (src/cold_audit.py) from the canonical Zenodo deposit (10.5281/zenodo.17702665). All 21 physiological measurement columns (315/315 cells) match sequential 15-element slices of np.random.RandomState(42).randn(315) to IEEE-754 precision (max_abs_err=5.116e-13 across all 315 cells; 5.773e-15 on VO2_3000; Lactate-0min row 7 uses abs(0.3*z+0.9)); Crossref reports no correction or retraction notice at verification."
+}

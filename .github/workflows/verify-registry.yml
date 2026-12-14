@@ -1,0 +1,45 @@
+name: Verify Registry and Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_recipes:
+        description: "Execute live standalone proof recipes against public source URLs"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies (CPU wheels)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - name: Run unit and bit-exact PRNG regression suite
+        run: pytest -q tests/test_prng_forensics.py
+
+      - name: Validate registry schema, recipes, and generated REGISTRY.md
+        run: python3 scripts/verify_registry.py --check-generated
+
+      - name: Optionally execute live recipes (manual dispatch only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_recipes == true }}
+        run: python3 scripts/verify_registry.py --run-recipes

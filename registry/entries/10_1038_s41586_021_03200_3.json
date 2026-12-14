@@ -1,0 +1,27 @@
+{
+  "slug": "10_1038_s41586_021_03200_3",
+  "doi": "10.1038/s41586-021-03200-3",
+  "pmcid": null,
+  "title": "Cooperative epithelial phagocytosis enables error correction in the early embryo",
+  "journal": "Nature",
+  "published_date": "2021-02-10",
+  "discovered_by": "Blacklight",
+  "discovered_source_url": "https://blacklight.science/posts/papers-report-rng-data/",
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "matlab_mt19937_randn",
+  "seeds": [5489],
+  "exact_matched_cells": 78,
+  "max_abs_err": 0.0,
+  "log10_p_adj": -447.851,
+  "affected_file": "41586_2021_3200_MOESM19_ESM.xlsx",
+  "affected_sheets_or_columns": [
+    "Fig2h: column F (direction angles, rows 3-80, 78/78 exact)"
+  ],
+  "recipe_path": "recipes/10_1038_s41586_021_03200_3.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-021-03200-3/MediaObjects/41586_2021_3200_MOESM19_ESM.xlsx",
+  "source_file_sha256": "ff8e18471343a02d3f23dff7f1588710b63ccf16b968131a5fb2317e1982ecb3",
+  "exact_formula": "round(30.0 * matlab_mt19937_randn(seed=5489)[1158:1236], 4)",
+  "transforms": ["raw"],
+  "notes": "Independently reproduced blindly in our Cold Instrument Audit (src/cold_audit.py) from the Springer Nature ESM workbook. All 78 values in Fig2h column F match MATLAB rng('default') / rng(0) (mt19937ar Ziggurat seed 5489) scaled by 30.0 and rounded to 4 decimals with max_abs_err=0.0 (unrounded max_err=4.948e-05 < 0.5e-4); Crossref reports no correction or retraction notice at verification."
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "10_1038_s43856_026_01395_y",
+  "doi": "10.1038/s43856-026-01395-y",
+  "pmcid": "PMC13069039",
+  "title": "Enhancing depression diagnosis with augmented brain signal driven decorrelated graph neural networks",
+  "journal": "Communications Medicine",
+  "published_date": "2026-03-02",
+  "discovered_by": "Blacklight",
+  "discovered_source_url": "https://blacklight.science/posts/papers-report-rng-data/",
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "numpy_pcg64_normal",
+  "seeds": [42],
+  "exact_matched_cells": 528,
+  "max_abs_err": 0.0,
+  "log10_p_adj": -41.7775,
+  "affected_file": "43856_2026_1395_MOESM2_ESM.xlsx",
+  "affected_sheets_or_columns": [
+    "Source Data Fig 6(a): rows 3-35, columns G-V (Fold_01..Fold_16 across 33 model-metric rows = 528/528 exact)"
+  ],
+  "recipe_path": "recipes/10_1038_s43856_026_01395_y.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43856-026-01395-y/MediaObjects/43856_2026_1395_MOESM2_ESM.xlsx",
+  "source_file_sha256": "bd2439383c3d6d674b695777a128113fcd9ec224990117627e8a545791b4cc03",
+  "exact_formula": "np.round(a_i * np.random.default_rng(42).standard_normal(528)[16*i:16*(i+1)] + b_i, 2)",
+  "transforms": ["raw", "row_oriented"],
+  "notes": "Independently reproduced blindly in our Cold Instrument Audit (src/cold_audit.py) across all 33 model-metric rows (rows 3-35, columns G-V, 16 cross-validation folds each). All 528/528 cells match consecutive 16-draw blocks from one np.random.default_rng(42).standard_normal(528) stream rounded to 2 decimals with max_abs_err=0.0 (headline row 33 unrounded max_err=4.119e-03, log10_p_adj=-41.78); Crossref reports no correction or retraction notice at verification."
+}

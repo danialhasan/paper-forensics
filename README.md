@@ -1,12 +1,39 @@
-# PRNG Forensics: Independent GPU Reproduction and Blind-Spot Extension of Random-Number Stream Detection in Open Scientific Data
+# PRNG Forensics: Open Registry & GPU Verification Archive for Undisclosed Random-Number Data
 
-Independent open-science replication and systematic blind-spot extension of Blacklight's December 10, 2026 study ([`@BlacklightSci`](https://blacklight.science/posts/papers-report-rng-data/), *Hundreds of papers report randomly generated numbers as data*, 500 published papers).
+A living **Open Registry & Verification Archive** ([`REGISTRY.md`](REGISTRY.md)) of independently reproduced published scientific papers whose public supplementary spreadsheets contain undisclosed computer-generated pseudorandom number generator (PRNG) sequences instead of measured empirical data, paired with an **open-source two-stage GPU forensic scanner** and **Cold Instrument Audit** built as an independent replication and blind-spot extension of Blacklight's December 10, 2026 study ([`@BlacklightSci`](https://blacklight.science/posts/papers-report-rng-data/), *Hundreds of papers report randomly generated numbers as data*, 500 published papers).
 
 ![Published Supplementary Data vs. Exact PRNG Reconstructions](figures/fig2_verified_findings_overlays.png)
 
-## Abstract
+---
 
-This repository provides a clean-room, two-stage GPU forensic scanner that detects published numeric data series matching deterministic pseudorandom number generator (PRNG) streams across major scientific computing runtimes (legacy NumPy `MT19937`, modern NumPy `PCG64`, MATLAB `mt19937ar` Ziggurat, R `Mersenne-Twister` Wichura `qnorm`, Python `random`, PyTorch CPU, and Java `Random`).
+## Pillar 1: Open Registry of Independently Verified Undisclosed PRNG Data ([`REGISTRY.md`](REGISTRY.md))
+
+The machine-validated Open Registry tracks published articles where an independent 1-command Python proof script reproduces published spreadsheet cells directly from a deterministic PRNG stream (`p_adj <= 1e-12`) and primary-source checks confirm zero methodological disclosure at verification.
+
+- **Current Archive Scope:** **8 independently verified journal articles** totaling **`4,556` exact matched PRNG cells** across **5 PRNG engines** (`numpy_mt19937_randn`, `numpy_pcg64_normal`, `matlab_mt19937_randn`, `r_mt19937_rnorm`, `python_random_random`) and **6 journals** (*Nature*, *Communications Biology*, *Communications Medicine*, *Cell Reports*, *PLOS One*, *PeerJ*):
+  - **3 net-new post-cutoff journal articles** discovered by our GPU campaign (`0` overlap with Blacklight's 500-paper catalog; `3,027` exact raw cells plus 3 `curve_noise` columns).
+  - **5 independently reproduced Blacklight benchmark articles** recovered blindly in our Cold Instrument Audit (`1,529` exact matched cells).
+- **Open to Community Pull Requests:** Found another published paper with undisclosed PRNG data on X/Twitter, PubPeer, or your own scan? Follow [`CONTRIBUTING.md`](CONTRIBUTING.md) to submit a validated JSON record (`registry/entries/<slug>.json`) and standalone 1-command proof script (`recipes/<slug>.py`). GitHub Actions CI automatically validates the schema, recipe syntax, unique DOIs, neutral framing hygiene, and generated [`REGISTRY.md`](REGISTRY.md) table on every PR.
+- **Strictly Neutral Scientific Framing:** Every registry record reports objective, reproducible math (PRNG engine, integer seed, offset, formula, residual, and Bonferroni-adjusted p-value) together with verified absence of disclosure on the verification date, making zero claims regarding author intent.
+
+| Journal | Year | DOI | PRNG / Seed | Exact Matched Cells | Discoverer | 1-Click Proof |
+| :--- | :---: | :--- | :--- | :---: | :--- | :--- |
+| *Communications Biology* | 2026 | [`10.1038/s42003-026-10749-0`](https://doi.org/10.1038/s42003-026-10749-0) | `numpy_mt19937_randn` (`42, 123, 21, 7`) | **1,820** | `prng-forensics` | [Verify](recipes/10_1038_s42003_026_10749_0.py) |
+| *PeerJ* | 2026 | [`10.7717/peerj.22060`](https://doi.org/10.7717/peerj.22060) | `numpy_mt19937_randn` (`500, 540`) | **607** | `prng-forensics` | [Verify](recipes/10_7717_peerj_22060.py) |
+| *Communications Biology* | 2026 | [`10.1038/s42003-026-10420-8`](https://doi.org/10.1038/s42003-026-10420-8) | `numpy_mt19937_randn` (`42`) | **600** | `prng-forensics` | [Verify](recipes/10_1038_s42003_026_10420_8.py) |
+| *Cell Reports* | 2026 | [`10.1016/j.celrep.2026.117891`](https://doi.org/10.1016/j.celrep.2026.117891) | `python_random_random` (`77, 42, 99, 55, 31`) | **593** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | [Verify](recipes/10_1016_j_celrep_2026_117891.py) |
+| *Communications Medicine* | 2026 | [`10.1038/s43856-026-01395-y`](https://doi.org/10.1038/s43856-026-01395-y) | `numpy_pcg64_normal` (`42`) | **528** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | [Verify](recipes/10_1038_s43856_026_01395_y.py) |
+| *PLOS One* | 2026 | [`10.1371/journal.pone.0344573`](https://doi.org/10.1371/journal.pone.0344573) | `numpy_mt19937_randn` (`42`) | **315** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | [Verify](recipes/10_1371_journal_pone_0344573.py) |
+| *Nature* | 2021 | [`10.1038/s41586-021-03200-3`](https://doi.org/10.1038/s41586-021-03200-3) | `matlab_mt19937_randn` (`5489`) | **78** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | [Verify](recipes/10_1038_s41586_021_03200_3.py) |
+| *Nature* | 2026 | [`10.1038/s41586-026-10576-7`](https://doi.org/10.1038/s41586-026-10576-7) | `r_mt19937_rnorm` (`123`) | **15** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | [Verify](recipes/10_1038_s41586_026_10576_7.py) |
+
+See [`REGISTRY.md`](REGISTRY.md) for full entry details, formulas, residual statistics, disclosure statuses, and affected sheets.
+
+---
+
+## Pillar 2: Open-Source GPU Forensics Toolkit & Cold Instrument Audit
+
+This repository also provides the clean-room, two-stage GPU forensic scanner that produced the net-new catches and blind reproductions across major scientific computing runtimes (legacy NumPy `MT19937`, modern NumPy `PCG64`, MATLAB `mt19937ar` Ziggurat, R `Mersenne-Twister` Wichura `qnorm`, Python `random`, PyTorch CPU, and Java `Random`).
 
 After passing a pre-committed Cold Instrument Audit (`6/6` blind reproduction of Blacklight ground-truth recipes, `11/11` planted synthetic canaries, and `0 / 1,104` false positives across real biological and adversarial null controls), we executed a bounded Google Colab GPU campaign spending `11.35` Compute Units (CU) (`4.73%` of our `240.0 CU` pre-committed ceiling) across `5,850` unique post-Blacklight and non-Blacklight papers and datasets (`12,223` files; `207,628` unique raw series plus `380,355` pairwise replicate-difference series = `587,983` total series scanned; `0` overlap with Blacklight's 500-paper catalog).
 
@@ -14,7 +41,7 @@ Across `32,987` Stage-1 GPU candidates, `33` Stage-2 hit records across `6` uniq
 
 ---
 
-## Quick Start (1-Command Reproduction)
+## Quick Start (1-Command Verification & Reproduction)
 
 ```bash
 # 1. Install minimal Python dependencies (Python 3.11+ recommended)
@@ -23,19 +50,20 @@ pip install -r requirements.txt
 # 2. Run fast (< 5s) unit and bit-exact PRNG regression suite
 pytest -q tests/test_prng_forensics.py
 
-# 3. Fetch and SHA-256 verify public benchmark fixtures (third-party .xlsx files are not redistributed in git)
+# 3. Validate all Open Registry entries and confirm REGISTRY.md is up to date
+python3 scripts/verify_registry.py --check-generated
+
+# 4. Execute all 8 standalone proof recipes live against canonical public URLs (PMC OA S3, Springer ESM, Zenodo)
+python3 scripts/verify_registry.py --run-recipes
+
+# 5. Fetch and SHA-256 verify public Cold Audit fixtures (third-party .xlsx files are never committed to git)
 python3 scripts/fetch_fixtures.py
 
-# 4. Run the full Cold Instrument Audit (6/6 Blacklight blind recovery, 11/11 canaries, 0/1,104 null FPs)
+# 6. Run the full Cold Instrument Audit (6/6 Blacklight blind recovery, 11/11 canaries, 0/1,104 null FPs)
 python3 src/cold_audit.py --device cpu --seed-tier tier_common
-
-# 5. Independently verify all three net-new findings directly against live public PMC OA S3 data
-python3 recipes/10_1038_s42003_026_10749_0.py
-python3 recipes/10_7717_peerj_22060.py
-python3 recipes/10_1038_s42003_026_10420_8.py
 ```
 
-All verification recipes freshly download the original publisher workbook from public AWS S3 (`pmc-oa-opendata`), verify the SHA-256 digest, reconstruct the numeric series in FP64, and print `VERDICT: PASS` with cell-by-cell residuals.
+All verification recipes freshly download the original publisher workbook from its canonical public URL, verify the SHA-256 digest, reconstruct the numeric series in FP64, and print `VERDICT: PASS` with cell-by-cell residuals.
 
 To regenerate all publication figures from the verified audit receipts:
 
@@ -51,8 +79,8 @@ Before spending paid GPU compute, the scanner passed all three pre-committed ins
 
 | Audit Pillar | Scope Tested | Result | Details |
 | :--- | :--- | :---: | :--- |
-| **Unit & Bit-Exact PRNG Suite** | `tests/test_prng_forensics.py` | **7 / 7 PASS** | Verifies embedded C kernels against NumPy, MATLAB `rng default`, R `set.seed(123)`, Python `random`, PyTorch CPU, Java `Random`, fail-closed CUDA guard, and Blacklight dedup. |
-| **Test 1: Blacklight Blind Reproduction** | 6 primary-source Blacklight fixtures (zero hardcoded seeds/offsets) | **6 / 6 PASS** | Blindly recovered `plos_2026_mt19937` (`seed=42`), `nature_2021_matlab_randn` (`seed=0/5489, off=1158`), `nature_2026_r_rnorm` (`seed=123, off=1383`, row), `comm_med_2026_pcg64` (`seed=42`, row), `cell_reports_2026_python_random` (`seed=77`, partial + cap `4.2`), plus `N < 12` gate + direct PCG64 check on `nature_2026_pcg64_ndvi`. |
+| **Unit & Bit-Exact PRNG Suite** | `tests/test_prng_forensics.py` | **PASS** | Verifies embedded C kernels against NumPy, MATLAB `rng default`, R `set.seed(123)`, Python `random`, PyTorch CPU, Java `Random`, fail-closed CUDA guard, Blacklight dedup, and Open Registry validation. |
+| **Test 1: Blacklight Blind Reproduction** | 6 primary-source Blacklight fixtures (zero hardcoded seeds/offsets) | **6 / 6 PASS** | Blindly recovered `plos_2026_mt19937` (`seed=42`), `nature_2021_matlab_randn` (`seed=0/5489, off=1158`), `nature_2026_r_rnorm` (`seed=123, off=1383`, row), `comm_med_2026_pcg64` (`seed=42`, row), `cell_reports_2026_python_random` (`seed=77` + 4 additional mice, partial + cap `4.2`), plus `N < 12` gate + direct PCG64 check on `nature_2026_pcg64_ndvi`. |
 | **Test 2: Planted Canaries + Degeneracy** | 11 synthetic PRNG injections + 4 degenerate negative canaries | **11 / 11 PASS** (`0` spurious) | Recovered PCG64 normal/uniform, R `rnorm`/`runif`, MATLAB `randn`, PyTorch CPU exact-length & arbitrary-offset, Python `random.gauss`, `replicate_diff`, `curve_noise` (`log10(p_adj) = -42.10`), and `sorted` (`log10(p_adj) = -131.10`). |
 | **Test 3: Interleaved Null Controls** | `1,104` non-PRNG columns (`6.74e10` effective trials) | **0 / 1,104 FP** (`FPR = 0.000000`) | `154` real post-cutoff PMC biological + `200` shuffled biological + `300` short noisy rounded (`N=12..20`) + `200` AR(1)/AR(2) curves (`N=48..100`) + `250` sorted normal/uniform (`N=16..80`); `14` Stage-1 candidates -> `0` verified hits. |
 
@@ -81,7 +109,7 @@ Full GPU screening funnel across all untapped post-Blacklight and non-Blacklight
 
 ---
 
-## 3. Verified Net-New Undisclosed Findings and Excluded Controls
+## 3. Detailed Audit of Net-New Undisclosed Findings and Excluded Controls
 
 All six works that produced Stage-2 mathematical PRNG matches underwent full Gate 3 primary-source auditing across PMC JATS XML full text, Methods, figure captions, supplementary PDFs, transparent peer review records, Crossref metadata, and linked code repositories ([`audit/verified_findings_audit.md`](audit/verified_findings_audit.md)).
 
@@ -106,7 +134,7 @@ All six works that produced Stage-2 mathematical PRNG matches underwent full Gat
 ## 4. Responsible Disclosure and Scientific Framing Policy
 
 1. **Strictly Neutral Mathematical Scope:** A verified match between a published table and a deterministic PRNG stream establishes two objective facts only: (a) an exact mathematical sequence identity verified to rounding or IEEE-754 precision, and (b) an absence of documented simulation, jitter, imputation, or synthetic-generation disclosure in the published article, supplementary files, peer review record, and linked code repositories audited on the stated verification date. It makes no claim regarding author intent, data-generation workflow (for example, post-hoc figure reconstruction, accidental placeholder upload, or other causes), or research ethics.
-2. **Pre-Committed Conservative Exclusions:** Under [`program.md`](program.md) Criterion 5, any dataset with disclosed simulation, jitter, imputation, resampling, or synthetic engineering benchmark framing is automatically excluded from undisclosed counts, and any previously retracted or corrected paper is filtered out prior to reporting.
+2. **Pre-Committed Conservative Exclusions:** Under [`program.md`](program.md) Criterion 5, any dataset with disclosed simulation, jitter, imputation, resampling, or synthetic engineering benchmark framing is automatically excluded from undisclosed counts, and any previously retracted or corrected paper is labeled accordingly or filtered out prior to reporting.
 3. **Coordinated Notification:** Findings are prepared for neutral, factual notification to the respective corresponding authors, journal editorial and research integrity offices (Springer Nature / *Communications Biology* and *PeerJ*), `@BlacklightSci`, and PubPeer, providing the exact self-contained Python verification scripts so independent parties can reproduce or clarify the published supplementary files.
 4. **No Third-Party Publisher File Redistribution:** Publisher `.xlsx` spreadsheets and third-party article XML caches are excluded from git via `.gitignore`. All public benchmark fixtures are referenced strictly by canonical public URL and SHA-256 checksum in [`fixtures/manifest.json`](fixtures/manifest.json) and fetched on demand by [`scripts/fetch_fixtures.py`](scripts/fetch_fixtures.py).
 
@@ -114,6 +142,11 @@ All six works that produced Stage-2 mathematical PRNG matches underwent full Gat
 
 ## 5. Repository Layout
 
+- [`REGISTRY.md`](REGISTRY.md): Auto-generated master archive table of all independently verified undisclosed PRNG papers (do not edit directly; regenerated via `scripts/verify_registry.py --write-markdown`).
+- [`registry/schema.json`](registry/schema.json) and [`registry/entries/`](registry/entries/): JSON Schema (Draft 2020-12) and individual verified JSON records for every archived entry.
+- [`scripts/verify_registry.py`](scripts/verify_registry.py): Registry schema validator, recipe syntax/live runner (`--run-recipes`), neutral-framing hygiene gate, and `REGISTRY.md` generator (`--write-markdown` / `--check-generated`).
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): Pull Request checklist and scientific inclusion criteria for submitting new findings from X/Twitter, PubPeer, or independent scans.
+- [`.github/workflows/verify-registry.yml`](.github/workflows/verify-registry.yml): GitHub Actions CI running `pytest tests/test_prng_forensics.py` and `python3 scripts/verify_registry.py --check-generated` on every push and PR.
 - [`program.md`](program.md): Pre-committed experimental protocol, statistical gates, and falsification kill switches (`KS-01` through `KS-06`).
 - [`blindspots.json`](blindspots.json): Deduplication sets for all 500 Blacklight papers (`579` normalized DOIs, `158` core / `166` indexed PMCIDs, `25` Zenodo IDs, `1,049` URLs, `500` normalized titles) and PRNG/corpus blind-spot audit.
 - [`fixtures/manifest.json`](fixtures/manifest.json) and [`scripts/fetch_fixtures.py`](scripts/fetch_fixtures.py): Canonical URLs, SHA-256 hashes, and 1-command downloader for all 6 Blacklight positive ground-truth fixtures and 3 real biological null-control workbooks.
@@ -121,11 +154,11 @@ All six works that produced Stage-2 mathematical PRNG matches underwent full Gat
 - [`src/scanner_gpu.py`](src/scanner_gpu.py): Two-stage GPU/CPU scanner (`rfft` + offset-0 GEMM Stage 1 + exact FP64 Bonferroni/rounding Stage 2 across `raw`, `replicate_diff`, `curve_noise`, and `sorted` transforms).
 - [`src/cold_audit.py`](src/cold_audit.py): Cold Instrument Audit harness (`6/6` Blacklight blind recovery, `11/11` planted canaries, `0 / 1,104` null controls).
 - [`src/harvester.py`](src/harvester.py), [`src/colab_campaign.py`](src/colab_campaign.py), [`src/triage.py`](src/triage.py): Multi-source zero-overlap harvester, detached Colab GPU orchestrator with strict CU ledger, and primary-source disclosure screener / recipe generator.
-- [`recipes/`](recipes/): Standalone 1-command verification scripts for all 3 verified net-new undisclosed findings plus 1 excluded engineering test-system control receipt (`10_5281_zenodo_18442132.py`).
-- [`audit/`](audit/): Independent Gate 2 (`cold_audit_review.md`) and Gate 3 (`verified_findings_audit.md`, `verified_findings.json`) audit receipts.
+- [`recipes/`](recipes/): Standalone 1-command verification scripts for all 8 Open Registry entries (3 net-new discoveries + 5 independently reproduced Blacklight benchmark articles) plus 1 excluded engineering test-system control receipt (`10_5281_zenodo_18442132.py`).
+- [`audit/`](audit/): Independent Gate 2 (`cold_audit_review.md`), Gate 3 (`verified_findings_audit.md`, `verified_findings.json`), and Gate 4 (`release_prep_audit.md`) audit receipts.
 - [`results/`](results/): Campaign funnel (`campaign_funnel.json`), compute ledger (`experiment_ledger.json`), Stage-2 hit receipts (`raw_hits.jsonl`), and per-stage summaries.
 - [`figures/`](figures/): Reproducible figure generator (`generate_figures.py`) and rendered 300-DPI PNG figures (`fig1`, `fig2`, `fig3`).
-- [`tests/test_prng_forensics.py`](tests/test_prng_forensics.py): Fast (`< 5s`) unit and regression test suite.
+- [`tests/test_prng_forensics.py`](tests/test_prng_forensics.py): Fast (`< 5s`) unit, bit-exact PRNG, scanner, and Open Registry regression test suite.
 
 ---
 

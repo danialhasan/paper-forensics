@@ -1,0 +1,27 @@
+{
+  "slug": "10_1038_s41586_026_10576_7",
+  "doi": "10.1038/s41586-026-10576-7",
+  "pmcid": "PMC13293862",
+  "title": "Genetic architecture of sugarcane traits in a polyploid genomics framework",
+  "journal": "Nature",
+  "published_date": "2026-05-27",
+  "discovered_by": "Blacklight",
+  "discovered_source_url": "https://blacklight.science/posts/papers-report-rng-data/",
+  "independently_verified_date": "2026-12-14",
+  "prng_engine": "r_mt19937_rnorm",
+  "seeds": [123],
+  "exact_matched_cells": 15,
+  "max_abs_err": 0.0,
+  "log10_p_adj": -12.0762,
+  "affected_file": "41586_2026_10576_MOESM5_ESM.xlsx",
+  "affected_sheets_or_columns": [
+    "Figure5e: row 3 (S. spontaneum 82-114, columns D-R, Brix, 15/15 exact)"
+  ],
+  "recipe_path": "recipes/10_1038_s41586_026_10576_7.py",
+  "disclosure_status": "undisclosed_at_verification",
+  "source_data_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10576-7/MediaObjects/41586_2026_10576_MOESM5_ESM.xlsx",
+  "source_file_sha256": "5ae48d9d33c731d4057c1426e8ba73daa39ea05ad442e612eccbcc73fb8ef2b5",
+  "exact_formula": "round(7.8 + 0.75 * r_mt19937_rnorm(seed=123)[1383:1398], 1)",
+  "transforms": ["raw", "row_oriented"],
+  "notes": "Independently reproduced blindly in our Cold Instrument Audit (src/cold_audit.py) via row-oriented table extraction on Springer Nature MOESM5. All 15 horizontal Brix values in Figure5e row 3 (S. spontaneum 82-114) match R set.seed(123) rnorm (Wichura AS241 qnorm) at offset 1383 rounded to 1 decimal with max_abs_err=0.0 (unrounded max_err=0.04896 < 0.05); Crossref reports no correction or retraction notice at verification."
+}
