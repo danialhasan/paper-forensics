@@ -12,8 +12,8 @@ This living archive catalogs published scientific articles whose public suppleme
 | Metric | Count |
 | :--- | :---: |
 | **Total Independently Verified Papers** | **8** |
-| Net-New Discoveries (`prng-forensics` GPU campaign) | 3 |
-| Independently Reproduced Benchmark Entries (Blacklight / External) | 5 |
+| Net-New Discoveries (`prng-forensics` GPU campaign) | 0 |
+| Independently Reproduced Benchmark Entries (Blacklight / External) | 8 |
 | **Total Independently Verified Exact PRNG Cells** | **4,556** |
 | Distinct PRNG Engines Verified | 5 (`matlab_mt19937_randn`, `numpy_mt19937_randn`, `numpy_pcg64_normal`, `python_random_random`, `r_mt19937_rnorm`) |
 | Journals Represented | 6 |
@@ -22,9 +22,9 @@ This living archive catalogs published scientific articles whose public suppleme
 
 | Journal | Year | DOI | PRNG / Seed | Exact Matched Cells | Discoverer | Disclosure Status | 1-Click Proof Recipe |
 | :--- | :---: | :--- | :--- | :---: | :--- | :--- | :--- |
-| *Communications Biology* | 2026 | [`10.1038/s42003-026-10749-0`](https://doi.org/10.1038/s42003-026-10749-0) (`PMC13788032`) | `numpy_mt19937_randn` (`42, 123, 21, 7`) | **1,820** | `prng-forensics` | `undisclosed_at_verification` | [Verify](recipes/10_1038_s42003_026_10749_0.py) |
-| *PeerJ* | 2026 | [`10.7717/peerj.22060`](https://doi.org/10.7717/peerj.22060) (`PMC13863887`) | `numpy_mt19937_randn` (`500, 540`) | **607** | `prng-forensics` | `undisclosed_at_verification` | [Verify](recipes/10_7717_peerj_22060.py) |
-| *Communications Biology* | 2026 | [`10.1038/s42003-026-10420-8`](https://doi.org/10.1038/s42003-026-10420-8) (`PMC13796929`) | `numpy_mt19937_randn` (`42`) | **600** | `prng-forensics` | `undisclosed_at_verification` | [Verify](recipes/10_1038_s42003_026_10420_8.py) |
+| *Communications Biology* | 2026 | [`10.1038/s42003-026-10749-0`](https://doi.org/10.1038/s42003-026-10749-0) (`PMC13788032`) | `numpy_mt19937_randn` (`42, 123, 21, 7`) | **1,820** | `paper-forensics` | `undisclosed_at_verification` | [Verify](recipes/10_1038_s42003_026_10749_0.py) |
+| *PeerJ* | 2026 | [`10.7717/peerj.22060`](https://doi.org/10.7717/peerj.22060) (`PMC13863887`) | `numpy_mt19937_randn` (`500, 540`) | **607** | `paper-forensics` | `undisclosed_at_verification` | [Verify](recipes/10_7717_peerj_22060.py) |
+| *Communications Biology* | 2026 | [`10.1038/s42003-026-10420-8`](https://doi.org/10.1038/s42003-026-10420-8) (`PMC13796929`) | `numpy_mt19937_randn` (`42`) | **600** | `paper-forensics` | `undisclosed_at_verification` | [Verify](recipes/10_1038_s42003_026_10420_8.py) |
 | *Cell Reports* | 2026 | [`10.1016/j.celrep.2026.117891`](https://doi.org/10.1016/j.celrep.2026.117891) (`PMC13652110`) | `python_random_random` (`77, 42, 99, 55, 31`) | **593** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | `undisclosed_at_verification` | [Verify](recipes/10_1016_j_celrep_2026_117891.py) |
 | *Communications Medicine* | 2026 | [`10.1038/s43856-026-01395-y`](https://doi.org/10.1038/s43856-026-01395-y) (`PMC13069039`) | `numpy_pcg64_normal` (`42`) | **528** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | `undisclosed_at_verification` | [Verify](recipes/10_1038_s43856_026_01395_y.py) |
 | *PLOS One* | 2026 | [`10.1371/journal.pone.0344573`](https://doi.org/10.1371/journal.pone.0344573) (`PMC12965564`) | `numpy_mt19937_randn` (`42`) | **315** | [Blacklight](https://blacklight.science/posts/papers-report-rng-data/) | `undisclosed_at_verification` | [Verify](recipes/10_1371_journal_pone_0344573.py) |
@@ -36,7 +36,7 @@ This living archive catalogs published scientific articles whose public suppleme
 ### `10.1038/s42003-026-10749-0` (`PMC13788032`)
 
 - **Article:** *Tp53/HIF1α co-synergistically promotes CRMP4 expression via promoter-proximal interactions in colorectal cancer* (*Communications Biology*, 2026-08-15)
-- **Discovery & Verification:** Discovered by `prng-forensics`; independently verified `2026-12-14`; status `undisclosed_at_verification`
+- **Discovery & Verification:** Discovered by `paper-forensics`; independently verified `2026-12-14`; status `undisclosed_at_verification`
 - **PRNG Match:** `numpy_mt19937_randn` (seeds: `42, 123, 21, 7`); **1,820** exact matched cells; `max_abs_err = 9.592e-14`; headline `log10(p_adj) = -2808.6076`
 - **Headline Formula:** `np.clip(10.0 * np.random.RandomState(42).randn(440)[220:440] + 50.0, 20.0, 80.0)`
 - **Affected File:** `42003_2026_10749_MOESM3_ESM.xlsx`
@@ -47,7 +47,7 @@ This living archive catalogs published scientific articles whose public suppleme
 ### `10.7717/peerj.22060` (`PMC13863887`)
 
 - **Article:** *Correlates of children's objectively measured physical activity within the family context: the role of parental behaviours* (*PeerJ*, 2026-12-10)
-- **Discovery & Verification:** Discovered by `prng-forensics`; independently verified `2026-12-14`; status `undisclosed_at_verification`
+- **Discovery & Verification:** Discovered by `paper-forensics`; independently verified `2026-12-14`; status `undisclosed_at_verification`
 - **PRNG Match:** `numpy_mt19937_randn` (seeds: `500, 540`); **607** exact matched cells; `max_abs_err = 5.400e-13`; headline `log10(p_adj) = -2802.9776`
 - **Headline Formula:** `25.0 * np.random.RandomState(500).randn(2233)[2030:2233] + 120.0`
 - **Affected File:** `peerj-14-22060-s001.xlsx`
@@ -58,7 +58,7 @@ This living archive catalogs published scientific articles whose public suppleme
 ### `10.1038/s42003-026-10420-8` (`PMC13796929`)
 
 - **Article:** *Large language model consensus substantially improves the cell type annotation accuracy for scRNA-seq data* (*Communications Biology*, 2026-06-08)
-- **Discovery & Verification:** Discovered by `prng-forensics`; independently verified `2026-12-14`; status `undisclosed_at_verification`
+- **Discovery & Verification:** Discovered by `paper-forensics`; independently verified `2026-12-14`; status `undisclosed_at_verification`
 - **PRNG Match:** `numpy_mt19937_randn` (seeds: `42`); **600** exact matched cells; `max_abs_err = 0.0`; headline `log10(p_adj) = -261.5126`
 - **Headline Formula:** `np.round(np.clip(mean_k + (ci_width_k / 1.35) * np.random.RandomState(42).randn(600)[(k-1)*100:k*100], lo_k, hi_k), 4)`
 - **Affected File:** `42003_2026_10420_MOESM4_ESM.xlsx`

@@ -5,7 +5,7 @@
   "title": "Large language model consensus substantially improves the cell type annotation accuracy for scRNA-seq data",
   "journal": "Communications Biology",
   "published_date": "2026-06-08",
-  "discovered_by": "prng-forensics",
+  "discovered_by": "paper-forensics",
   "discovered_source_url": null,
   "independently_verified_date": "2026-12-14",
   "prng_engine": "numpy_mt19937_randn",

@@ -1,4 +1,4 @@
-# PRNG Forensics: Open Registry & GPU Verification Archive for Undisclosed Random-Number Data
+# Paper Forensics: Open Registry & GPU Verification Archive for Undisclosed Random-Number Data
 
 A living **Open Registry & Verification Archive** ([`REGISTRY.md`](REGISTRY.md)) of independently reproduced published scientific papers whose public supplementary spreadsheets contain undisclosed computer-generated pseudorandom number generator (PRNG) sequences instead of measured empirical data, paired with an **open-source two-stage GPU forensic scanner** and **Cold Instrument Audit** built as an independent replication and blind-spot extension of Blacklight's December 10, 2026 study ([`@BlacklightSci`](https://blacklight.science/posts/papers-report-rng-data/), *Hundreds of papers report randomly generated numbers as data*, 500 published papers).
 
