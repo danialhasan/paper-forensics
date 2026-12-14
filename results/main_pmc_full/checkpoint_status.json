@@ -1,0 +1,23 @@
+{
+  "stage": "main_pmc_full",
+  "started_utc": "2026-12-14T16:05:44+00:00",
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "cuda_smoke_sum": 58.7051
+  },
+  "sources_requested": [
+    "pmc_recent"
+  ],
+  "limit_per_source": 300,
+  "seed_tier": "tier_common",
+  "sources_completed": [
+    "pmc_recent"
+  ],
+  "total_hits": 7,
+  "current_phase": "completed",
+  "finished_utc": "2026-12-14T17:19:22+00:00"
+}

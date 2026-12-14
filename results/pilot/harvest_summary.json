@@ -1,0 +1,104 @@
+{
+  "stage": "pilot",
+  "updated_utc": "2026-12-14T11:34:43+00:00",
+  "sources": {
+    "pmc_recent": {
+      "rc": 0,
+      "elapsed_s": 63.21,
+      "manifest": "/content/corpus/pmc_recent/manifest.jsonl",
+      "manifest_bytes": 23029399,
+      "stats": {
+        "started_utc": "2026-12-14T10:54:07+00:00",
+        "sources": [
+          "pmc_recent"
+        ],
+        "limit_per_source": 200,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 5262,
+        "total_files_processed": 288,
+        "total_files_with_series": 205,
+        "total_bytes_downloaded": 117660497,
+        "total_skipped_blacklight": 0,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 2855,
+        "per_source": {
+          "pmc_recent": {
+            "candidates_discovered": 288,
+            "files_processed": 288,
+            "files_with_series": 205,
+            "unique_papers_with_series": 167,
+            "series_extracted": 5262,
+            "bytes_downloaded": 117660497,
+            "skipped_blacklight": 0,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 2855,
+            "status_counts": {
+              "parsed_zero_series": 83,
+              "ok": 205
+            },
+            "elapsed_s": 62.93
+          }
+        },
+        "finished_utc": "2026-12-14T10:55:10+00:00",
+        "elapsed_s": 62.94,
+        "manifest_path": "/content/corpus/pmc_recent/manifest.jsonl",
+        "manifest_bytes": 23029399
+      }
+    },
+    "springer_recent": {
+      "rc": 124,
+      "elapsed_s": 240.2,
+      "manifest": "/content/corpus/springer_recent/manifest.jsonl",
+      "manifest_bytes": 12068364
+    },
+    "plos_recent": {
+      "rc": 0,
+      "elapsed_s": 231.87,
+      "manifest": "/content/corpus/plos_recent/manifest.jsonl",
+      "manifest_bytes": 27258964,
+      "stats": {
+        "started_utc": "2026-12-14T11:30:52+00:00",
+        "sources": [
+          "plos_recent"
+        ],
+        "limit_per_source": 200,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 4217,
+        "total_files_processed": 521,
+        "total_files_with_series": 222,
+        "total_bytes_downloaded": 267805900,
+        "total_skipped_blacklight": 0,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 3908,
+        "per_source": {
+          "plos_recent": {
+            "candidates_discovered": 521,
+            "files_processed": 521,
+            "files_with_series": 222,
+            "unique_papers_with_series": 133,
+            "series_extracted": 4217,
+            "bytes_downloaded": 267805900,
+            "skipped_blacklight": 0,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 3908,
+            "status_counts": {
+              "ok": 222,
+              "parsed_zero_series": 263,
+              "skipped_non_tabular_magic": 31,
+              "download_failed:too_large:71173681": 1,
+              "download_failed:too_large:29470034": 1,
+              "download_failed:too_large:22799879": 1,
+              "download_failed:too_large:52846775": 1,
+              "download_failed:too_large:16816768": 1
+            },
+            "elapsed_s": 231.63
+          }
+        },
+        "finished_utc": "2026-12-14T11:34:43+00:00",
+        "elapsed_s": 231.63,
+        "manifest_path": "/content/corpus/plos_recent/manifest.jsonl",
+        "manifest_bytes": 27258964
+      }
+    }
+  }
+}

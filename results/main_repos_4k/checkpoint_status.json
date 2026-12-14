@@ -1,0 +1,29 @@
+{
+  "stage": "main_repos_4k",
+  "started_utc": "2026-12-14T17:23:54+00:00",
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "cuda_smoke_sum": 67.7782
+  },
+  "sources_requested": [
+    "plos_recent",
+    "zenodo",
+    "dataverse",
+    "figshare"
+  ],
+  "limit_per_source": 300,
+  "seed_tier": "tier_common",
+  "sources_completed": [
+    "plos_recent",
+    "zenodo",
+    "dataverse",
+    "figshare"
+  ],
+  "total_hits": 2,
+  "current_phase": "completed",
+  "finished_utc": "2026-12-14T18:02:41+00:00"
+}

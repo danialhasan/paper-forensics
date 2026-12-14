@@ -1,0 +1,116 @@
+{
+  "stage": "pilot",
+  "updated_utc": "2026-12-14T11:30:51+00:00",
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA L4",
+    "gpu_vram_gb": 22.03,
+    "cuda_smoke_sum": 74.8682
+  },
+  "seed_tier": "tier_gpu_wide",
+  "total_hits": 5,
+  "sources": {
+    "pmc_recent": {
+      "rc": 0,
+      "elapsed_s": 1366.71,
+      "hits": 5,
+      "stats": {
+        "timestamp_utc": "2026-12-14T11:17:56+00:00",
+        "device_requested": "cuda",
+        "fft_device": "cuda",
+        "cuda_name": "NVIDIA L4",
+        "native_c_accelerated": true,
+        "seed_tier": "tier_gpu_wide",
+        "num_engines": 12,
+        "engines": [
+          "numpy_mt19937_randn",
+          "numpy_mt19937_rand",
+          "numpy_pcg64_normal",
+          "numpy_pcg64_uniform",
+          "matlab_mt19937_randn",
+          "matlab_mt19937_rand",
+          "r_mt19937_rnorm",
+          "r_mt19937_runif",
+          "python_random_gauss",
+          "python_random_random",
+          "torch_cpu_randn",
+          "torch_cpu_rand"
+        ],
+        "num_seeds": 4209,
+        "stream_length": 4096,
+        "input_series": 5262,
+        "replicate_diff_series": 9720,
+        "eligible_series": {
+          "raw": 5240,
+          "replicate_diff": 9720,
+          "curve_noise": 2650,
+          "sorted": 4116
+        },
+        "effective_trials": 6043400994816.0,
+        "actual_trials": 6043400994816.0,
+        "stage1_candidates": 2876,
+        "verified_hits": 5,
+        "timing_s": {
+          "total": 1362.981,
+          "generator_bank": 4.745,
+          "stage1_screen": 1357.971,
+          "stage2_verify": 0.766
+        },
+        "manifest": "/content/corpus/pmc_recent/manifest.jsonl",
+        "skipped_blindspot_series": 0
+      }
+    },
+    "springer_recent": {
+      "rc": 0,
+      "elapsed_s": 534.11,
+      "hits": 0,
+      "stats": {
+        "timestamp_utc": "2026-12-14T11:30:51+00:00",
+        "device_requested": "cuda",
+        "fft_device": "cuda",
+        "cuda_name": "NVIDIA L4",
+        "native_c_accelerated": true,
+        "seed_tier": "tier_gpu_wide",
+        "num_engines": 12,
+        "engines": [
+          "numpy_mt19937_randn",
+          "numpy_mt19937_rand",
+          "numpy_pcg64_normal",
+          "numpy_pcg64_uniform",
+          "matlab_mt19937_randn",
+          "matlab_mt19937_rand",
+          "r_mt19937_rnorm",
+          "r_mt19937_runif",
+          "python_random_gauss",
+          "python_random_random",
+          "torch_cpu_randn",
+          "torch_cpu_rand"
+        ],
+        "num_seeds": 4209,
+        "stream_length": 4096,
+        "input_series": 1839,
+        "replicate_diff_series": 3214,
+        "eligible_series": {
+          "raw": 1831,
+          "replicate_diff": 3214,
+          "curve_noise": 1076,
+          "sorted": 1545
+        },
+        "effective_trials": 2230795321344.0,
+        "actual_trials": 2230795321344.0,
+        "stage1_candidates": 1995,
+        "verified_hits": 0,
+        "timing_s": {
+          "total": 530.882,
+          "generator_bank": 4.735,
+          "stage1_screen": 528.73,
+          "stage2_verify": 0.541
+        },
+        "manifest": "/content/corpus/springer_recent/manifest.jsonl",
+        "skipped_blindspot_series": 0
+      }
+    }
+  }
+}

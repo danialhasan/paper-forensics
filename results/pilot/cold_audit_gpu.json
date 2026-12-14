@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "cuda_name": "NVIDIA L4",
+  "native_c_accelerated": true,
+  "canaries_recovered": 6,
+  "canaries_total": 6,
+  "null_false_positives": 0,
+  "null_total": 200,
+  "elapsed_s": 2.621
+}

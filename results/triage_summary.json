@@ -1,0 +1,81 @@
+{
+  "generated_utc": "2026-12-14T18:59:19+00:00",
+  "counts": {
+    "raw_hit_records": 33,
+    "stat_gate_rejected_hits": 0,
+    "blacklight_pre_rejected_hits": 0,
+    "unique_papers_triaged": 6,
+    "surviving_candidates": 4,
+    "excluded_after_metadata": 2,
+    "by_verdict": {
+      "excluded_statistical_gate": 0,
+      "excluded_blacklight_overlap": 0,
+      "candidate_net_new_undisclosed": 2,
+      "excluded_disclosed_simulation": 2,
+      "needs_disclosure_context_review": 1,
+      "needs_manual_fulltext_review": 1
+    }
+  },
+  "surviving_slugs": [
+    {
+      "slug": "10_1038_s42003_026_10749_0",
+      "verdict": "candidate_net_new_undisclosed",
+      "doi": "10.1038/s42003-026-10749-0",
+      "pmcid": "PMC13788032",
+      "journal": "Communications Biology",
+      "year": 2026,
+      "source_axis": "pmc_tail",
+      "generator": "numpy_mt19937_randn",
+      "seed": 42,
+      "transform": "raw",
+      "n_points": 220,
+      "p_adj": 1e-305,
+      "recipe_path": "recipes/10_1038_s42003_026_10749_0.py"
+    },
+    {
+      "slug": "10_7717_peerj_22060",
+      "verdict": "candidate_net_new_undisclosed",
+      "doi": "10.7717/peerj.22060",
+      "pmcid": "PMC13863887",
+      "journal": "PeerJ",
+      "year": 2026,
+      "source_axis": "pmc_recent",
+      "generator": "numpy_mt19937_randn",
+      "seed": 500,
+      "transform": "raw",
+      "n_points": 203,
+      "p_adj": 1e-305,
+      "recipe_path": "recipes/10_7717_peerj_22060.py"
+    },
+    {
+      "slug": "10_1038_s42003_026_10420_8",
+      "verdict": "needs_disclosure_context_review",
+      "doi": "10.1038/s42003-026-10420-8",
+      "pmcid": "PMC13796929",
+      "journal": "Communications Biology",
+      "year": 2026,
+      "source_axis": "pmc_tail",
+      "generator": "numpy_mt19937_randn",
+      "seed": 42,
+      "transform": "raw",
+      "n_points": 100,
+      "p_adj": 3.0719773680716247e-262,
+      "recipe_path": "recipes/10_1038_s42003_026_10420_8.py"
+    },
+    {
+      "slug": "10_5281_zenodo_18442132",
+      "verdict": "needs_manual_fulltext_review",
+      "doi": "10.5281/zenodo.18442132",
+      "pmcid": null,
+      "journal": "",
+      "year": null,
+      "source_axis": "zenodo",
+      "generator": "numpy_mt19937_rand",
+      "seed": 2024,
+      "transform": "raw",
+      "n_points": 176,
+      "p_adj": 1e-305,
+      "recipe_path": "recipes/10_5281_zenodo_18442132.py"
+    }
+  ]
+}

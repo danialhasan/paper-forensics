@@ -1,0 +1,27 @@
+# Third-party publisher spreadsheets, HTML recipes, and API caches (re-fetch via scripts/fetch_fixtures.py)
+fixtures/*.xlsx
+fixtures/null_controls/
+fixtures/recipes/
+results/triage_cache/
+
+# Private responsible-disclosure correspondence and social drafts (never commit)
+disclosure/
+posts/
+
+# Python bytecode, native C builds, and test caches
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments, secrets, and OS metadata
+.venv/
+venv/
+.env
+.env.*
+*.egg-info/
+.DS_Store
+Thumbs.db

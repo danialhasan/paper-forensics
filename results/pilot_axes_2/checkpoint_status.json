@@ -1,0 +1,31 @@
+{
+  "stage": "pilot_axes_2",
+  "started_utc": "2026-12-14T12:07:45+00:00",
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA L4",
+    "gpu_vram_gb": 22.03,
+    "cuda_smoke_sum": 53.8991
+  },
+  "sources_requested": [
+    "plos_recent",
+    "zenodo",
+    "dataverse",
+    "figshare",
+    "arxiv_data"
+  ],
+  "limit_per_source": 120,
+  "seed_tier": "tier_gpu_wide",
+  "sources_completed": [
+    "plos_recent",
+    "zenodo",
+    "dataverse",
+    "figshare",
+    "arxiv_data"
+  ],
+  "total_hits": 0,
+  "current_phase": "completed",
+  "finished_utc": "2026-12-14T13:08:04+00:00"
+}

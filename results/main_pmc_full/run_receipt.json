@@ -1,0 +1,37 @@
+{
+  "stage": "main_pmc_full",
+  "reattached_utc": "2026-12-14T16:29:07+00:00",
+  "endpoint": "gpu-t4-s-usw4a1-3qwm60hhj5ln9",
+  "cu_before": 2393.17,
+  "usage_reattach": {
+    "rc": 0,
+    "balance_cu": 2392.65,
+    "rate_cu_per_hr": 1.32,
+    "active_assignments": 1,
+    "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2392.65 compute units\nUsage rate: 1.32/hr\nActive assignments: 1",
+    "checked_utc": "2026-12-14T16:29:07+00:00"
+  },
+  "effective_cu_cap": 35.0,
+  "cfg_path": "$TMPDIR/colab-prng.json",
+  "download_error": "RuntimeError: exec_short failed after 3 retries: \n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Session 'prng-forensics-gpu' not found.\n\n",
+  "teardown": {
+    "stop_rc": 0,
+    "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Session 'prng-forensics-gpu' not found.",
+    "endpoint": "gpu-t4-s-usw4a1-3qwm60hhj5ln9",
+    "sessions_clean": true,
+    "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+    "checked_utc": "2026-12-14T17:19:57+00:00"
+  },
+  "usage_after": {
+    "rc": 0,
+    "balance_cu": 2391.55,
+    "rate_cu_per_hr": 0.0,
+    "active_assignments": 0,
+    "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2391.55 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+    "checked_utc": "2026-12-14T17:19:57+00:00"
+  },
+  "cu_after": 2391.55,
+  "cu_spent": 1.62,
+  "finished_utc": "2026-12-14T17:19:57+00:00",
+  "merged_total_raw_hits": 16
+}

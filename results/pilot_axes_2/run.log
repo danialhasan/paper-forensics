@@ -1,0 +1,226 @@
+[remote 12:07:31] CUDA verified: NVIDIA L4 (22.03 GB), torch=2.14.1+cu130, smoke=53.899
+[remote 12:07:33] Installing lightweight missing packages: ['pypdf', 'pymupdf']
+[remote 12:07:45] RUN [harvest:plos_recent]: /usr/bin/python3 -u /content/prng-forensics/src/harvester.py --sources plos_recent --limit-per-source 120 --out /content/corpus/plos_recent --blindspots /content/prng-forensics/blindspots.json --workers 16
+  [harvest:plos_recent] [harvester 12:07:45] Loaded blindspots filter (/content/prng-forensics/blindspots.json): 579 DOIs, 158 PMCIDs, 25 Zenodo IDs, 500 titles
+  [harvest:plos_recent] [harvester 12:07:45] === Discovering source='plos_recent' (limit=120 papers/datasets) ===
+[remote 12:08:05]   [harvest:plos_recent heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 12:08:25]   [harvest:plos_recent heartbeat] elapsed=40s manifest_series=526 manifest_bytes=4057833
+[remote 12:08:45]   [harvest:plos_recent heartbeat] elapsed=60s manifest_series=1235 manifest_bytes=8633521
+[remote 12:09:05]   [harvest:plos_recent heartbeat] elapsed=80s manifest_series=1389 manifest_bytes=9725440
+[remote 12:09:25]   [harvest:plos_recent heartbeat] elapsed=100s manifest_series=2243 manifest_bytes=15676230
+[remote 12:09:45]   [harvest:plos_recent heartbeat] elapsed=120s manifest_series=2243 manifest_bytes=15676230
+[remote 12:10:05]   [harvest:plos_recent heartbeat] elapsed=140s manifest_series=2771 manifest_bytes=16915316
+[remote 12:10:25]   [harvest:plos_recent heartbeat] elapsed=160s manifest_series=2895 manifest_bytes=17642737
+  [harvest:plos_recent] [harvester 12:10:26] Done source='plos_recent': papers=79 files=129/299 series=2941 skipped_bl=0 elapsed=161.21s
+  [harvest:plos_recent] [harvester 12:10:26] HARVEST COMPLETE: total_series=2941 files=129/299 manifest=/content/corpus/plos_recent/manifest.jsonl (18120434 bytes) elapsed=161.21s
+[remote 12:10:26] END [harvest:plos_recent]: rc=0 elapsed=161.4s
+[remote 12:10:26] RUN [scan_gpu:plos_recent]: /usr/bin/python3 -u /content/prng-forensics/src/scanner_gpu.py --manifest /content/corpus/plos_recent/manifest.jsonl --out-hits /content/results/hits_plos_recent_c001.jsonl --summary-out /content/results/scan_summary_plos_recent_c001.json --seed-tier tier_gpu_wide --engines core --stream-length 4096 --device cuda --blindspots /content/prng-forensics/blindspots.json --min-effective-trials 1.000e+14
+[remote 12:10:46]   [scan_gpu:plos_recent heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 12:11:06]   [scan_gpu:plos_recent heartbeat] elapsed=40s manifest_series=0 manifest_bytes=0
+[remote 12:11:26]   [scan_gpu:plos_recent heartbeat] elapsed=60s manifest_series=0 manifest_bytes=0
+[remote 12:11:46]   [scan_gpu:plos_recent heartbeat] elapsed=80s manifest_series=0 manifest_bytes=0
+[remote 12:12:06]   [scan_gpu:plos_recent heartbeat] elapsed=100s manifest_series=0 manifest_bytes=0
+[remote 12:12:26]   [scan_gpu:plos_recent heartbeat] elapsed=120s manifest_series=0 manifest_bytes=0
+[remote 12:12:46]   [scan_gpu:plos_recent heartbeat] elapsed=140s manifest_series=0 manifest_bytes=0
+[remote 12:13:06]   [scan_gpu:plos_recent heartbeat] elapsed=160s manifest_series=0 manifest_bytes=0
+[remote 12:13:26]   [scan_gpu:plos_recent heartbeat] elapsed=180s manifest_series=0 manifest_bytes=0
+[remote 12:13:46]   [scan_gpu:plos_recent heartbeat] elapsed=200s manifest_series=0 manifest_bytes=0
+[remote 12:14:06]   [scan_gpu:plos_recent heartbeat] elapsed=220s manifest_series=0 manifest_bytes=0
+[remote 12:14:26]   [scan_gpu:plos_recent heartbeat] elapsed=240s manifest_series=0 manifest_bytes=0
+[remote 12:14:46]   [scan_gpu:plos_recent heartbeat] elapsed=260s manifest_series=0 manifest_bytes=0
+[remote 12:15:06]   [scan_gpu:plos_recent heartbeat] elapsed=280s manifest_series=0 manifest_bytes=0
+[remote 12:15:26]   [scan_gpu:plos_recent heartbeat] elapsed=300s manifest_series=0 manifest_bytes=0
+[remote 12:15:46]   [scan_gpu:plos_recent heartbeat] elapsed=320s manifest_series=0 manifest_bytes=0
+[remote 12:16:06]   [scan_gpu:plos_recent heartbeat] elapsed=340s manifest_series=0 manifest_bytes=0
+[remote 12:16:26]   [scan_gpu:plos_recent heartbeat] elapsed=360s manifest_series=0 manifest_bytes=0
+[remote 12:16:46]   [scan_gpu:plos_recent heartbeat] elapsed=380s manifest_series=0 manifest_bytes=0
+[remote 12:17:06]   [scan_gpu:plos_recent heartbeat] elapsed=400s manifest_series=0 manifest_bytes=0
+[remote 12:17:26]   [scan_gpu:plos_recent heartbeat] elapsed=420s manifest_series=0 manifest_bytes=0
+[remote 12:17:46]   [scan_gpu:plos_recent heartbeat] elapsed=440s manifest_series=0 manifest_bytes=0
+[remote 12:18:06]   [scan_gpu:plos_recent heartbeat] elapsed=460s manifest_series=0 manifest_bytes=0
+[remote 12:18:26]   [scan_gpu:plos_recent heartbeat] elapsed=480s manifest_series=0 manifest_bytes=0
+[remote 12:18:46]   [scan_gpu:plos_recent heartbeat] elapsed=500s manifest_series=0 manifest_bytes=0
+[remote 12:19:06]   [scan_gpu:plos_recent heartbeat] elapsed=520s manifest_series=0 manifest_bytes=0
+[remote 12:19:26]   [scan_gpu:plos_recent heartbeat] elapsed=540s manifest_series=0 manifest_bytes=0
+[remote 12:19:46]   [scan_gpu:plos_recent heartbeat] elapsed=560s manifest_series=0 manifest_bytes=0
+[remote 12:20:06]   [scan_gpu:plos_recent heartbeat] elapsed=580s manifest_series=0 manifest_bytes=0
+[remote 12:20:26]   [scan_gpu:plos_recent heartbeat] elapsed=600s manifest_series=0 manifest_bytes=0
+[remote 12:20:46]   [scan_gpu:plos_recent heartbeat] elapsed=620s manifest_series=0 manifest_bytes=0
+[remote 12:21:06]   [scan_gpu:plos_recent heartbeat] elapsed=640s manifest_series=0 manifest_bytes=0
+[remote 12:21:26]   [scan_gpu:plos_recent heartbeat] elapsed=660s manifest_series=0 manifest_bytes=0
+[remote 12:21:46]   [scan_gpu:plos_recent heartbeat] elapsed=680s manifest_series=0 manifest_bytes=0
+[remote 12:22:06]   [scan_gpu:plos_recent heartbeat] elapsed=700s manifest_series=0 manifest_bytes=0
+[remote 12:22:26]   [scan_gpu:plos_recent heartbeat] elapsed=720s manifest_series=0 manifest_bytes=0
+[remote 12:22:46]   [scan_gpu:plos_recent heartbeat] elapsed=740s manifest_series=0 manifest_bytes=0
+  [scan_gpu:plos_recent] [scanner_gpu] device=cuda engines=12 seeds=4209 series=2941 (+5702 diffs) stage1=1988 verified_hits=0 elapsed=754.13s
+[remote 12:23:04] END [scan_gpu:plos_recent]: rc=0 elapsed=757.4s
+[remote 12:23:04] RUN [harvest:zenodo]: /usr/bin/python3 -u /content/prng-forensics/src/harvester.py --sources zenodo --limit-per-source 120 --out /content/corpus/zenodo --blindspots /content/prng-forensics/blindspots.json --workers 16
+  [harvest:zenodo] [harvester 12:23:04] Loaded blindspots filter (/content/prng-forensics/blindspots.json): 579 DOIs, 158 PMCIDs, 25 Zenodo IDs, 500 titles
+  [harvest:zenodo] [harvester 12:23:04] === Discovering source='zenodo' (limit=120 papers/datasets) ===
+[remote 12:23:24]   [harvest:zenodo heartbeat] elapsed=20s manifest_series=1928 manifest_bytes=4562662
+[remote 12:23:44]   [harvest:zenodo heartbeat] elapsed=40s manifest_series=2780 manifest_bytes=11644060
+[remote 12:24:04]   [harvest:zenodo heartbeat] elapsed=60s manifest_series=2939 manifest_bytes=14087335
+[remote 12:24:24]   [harvest:zenodo heartbeat] elapsed=80s manifest_series=2939 manifest_bytes=14087335
+  [harvest:zenodo] [harvester 12:24:33] Done source='zenodo': papers=66 files=107/219 series=3220 skipped_bl=0 elapsed=89.3s
+  [harvest:zenodo] [harvester 12:24:33] HARVEST COMPLETE: total_series=3220 files=107/219 manifest=/content/corpus/zenodo/manifest.jsonl (25189087 bytes) elapsed=89.3s
+[remote 12:24:33] END [harvest:zenodo]: rc=0 elapsed=89.6s
+[remote 12:24:33] RUN [scan_gpu:zenodo]: /usr/bin/python3 -u /content/prng-forensics/src/scanner_gpu.py --manifest /content/corpus/zenodo/manifest.jsonl --out-hits /content/results/hits_zenodo_c001.jsonl --summary-out /content/results/scan_summary_zenodo_c001.json --seed-tier tier_gpu_wide --engines core --stream-length 4096 --device cuda --blindspots /content/prng-forensics/blindspots.json --min-effective-trials 1.000e+14
+[remote 12:24:53]   [scan_gpu:zenodo heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 12:25:13]   [scan_gpu:zenodo heartbeat] elapsed=40s manifest_series=0 manifest_bytes=0
+[remote 12:25:33]   [scan_gpu:zenodo heartbeat] elapsed=60s manifest_series=0 manifest_bytes=0
+[remote 12:25:53]   [scan_gpu:zenodo heartbeat] elapsed=80s manifest_series=0 manifest_bytes=0
+[remote 12:26:13]   [scan_gpu:zenodo heartbeat] elapsed=100s manifest_series=0 manifest_bytes=0
+[remote 12:26:33]   [scan_gpu:zenodo heartbeat] elapsed=120s manifest_series=0 manifest_bytes=0
+[remote 12:26:53]   [scan_gpu:zenodo heartbeat] elapsed=140s manifest_series=0 manifest_bytes=0
+[remote 12:27:13]   [scan_gpu:zenodo heartbeat] elapsed=160s manifest_series=0 manifest_bytes=0
+[remote 12:27:33]   [scan_gpu:zenodo heartbeat] elapsed=180s manifest_series=0 manifest_bytes=0
+[remote 12:27:53]   [scan_gpu:zenodo heartbeat] elapsed=200s manifest_series=0 manifest_bytes=0
+[remote 12:28:13]   [scan_gpu:zenodo heartbeat] elapsed=220s manifest_series=0 manifest_bytes=0
+[remote 12:28:33]   [scan_gpu:zenodo heartbeat] elapsed=240s manifest_series=0 manifest_bytes=0
+[remote 12:28:53]   [scan_gpu:zenodo heartbeat] elapsed=260s manifest_series=0 manifest_bytes=0
+[remote 12:29:13]   [scan_gpu:zenodo heartbeat] elapsed=280s manifest_series=0 manifest_bytes=0
+[remote 12:29:33]   [scan_gpu:zenodo heartbeat] elapsed=300s manifest_series=0 manifest_bytes=0
+[remote 12:29:53]   [scan_gpu:zenodo heartbeat] elapsed=320s manifest_series=0 manifest_bytes=0
+[remote 12:30:13]   [scan_gpu:zenodo heartbeat] elapsed=340s manifest_series=0 manifest_bytes=0
+[remote 12:30:33]   [scan_gpu:zenodo heartbeat] elapsed=360s manifest_series=0 manifest_bytes=0
+[remote 12:30:53]   [scan_gpu:zenodo heartbeat] elapsed=380s manifest_series=0 manifest_bytes=0
+[remote 12:31:13]   [scan_gpu:zenodo heartbeat] elapsed=400s manifest_series=0 manifest_bytes=0
+[remote 12:31:33]   [scan_gpu:zenodo heartbeat] elapsed=420s manifest_series=0 manifest_bytes=0
+[remote 12:31:53]   [scan_gpu:zenodo heartbeat] elapsed=440s manifest_series=0 manifest_bytes=0
+[remote 12:32:13]   [scan_gpu:zenodo heartbeat] elapsed=460s manifest_series=0 manifest_bytes=0
+[remote 12:32:33]   [scan_gpu:zenodo heartbeat] elapsed=480s manifest_series=0 manifest_bytes=0
+[remote 12:32:53]   [scan_gpu:zenodo heartbeat] elapsed=500s manifest_series=0 manifest_bytes=0
+[remote 12:33:13]   [scan_gpu:zenodo heartbeat] elapsed=520s manifest_series=0 manifest_bytes=0
+[remote 12:33:33]   [scan_gpu:zenodo heartbeat] elapsed=540s manifest_series=0 manifest_bytes=0
+[remote 12:33:53]   [scan_gpu:zenodo heartbeat] elapsed=560s manifest_series=0 manifest_bytes=0
+[remote 12:34:13]   [scan_gpu:zenodo heartbeat] elapsed=580s manifest_series=0 manifest_bytes=0
+[remote 12:34:33]   [scan_gpu:zenodo heartbeat] elapsed=600s manifest_series=0 manifest_bytes=0
+[remote 12:34:53]   [scan_gpu:zenodo heartbeat] elapsed=620s manifest_series=0 manifest_bytes=0
+[remote 12:35:13]   [scan_gpu:zenodo heartbeat] elapsed=640s manifest_series=0 manifest_bytes=0
+[remote 12:35:33]   [scan_gpu:zenodo heartbeat] elapsed=660s manifest_series=0 manifest_bytes=0
+[remote 12:35:53]   [scan_gpu:zenodo heartbeat] elapsed=680s manifest_series=0 manifest_bytes=0
+[remote 12:36:13]   [scan_gpu:zenodo heartbeat] elapsed=700s manifest_series=0 manifest_bytes=0
+[remote 12:36:33]   [scan_gpu:zenodo heartbeat] elapsed=720s manifest_series=0 manifest_bytes=0
+[remote 12:36:53]   [scan_gpu:zenodo heartbeat] elapsed=740s manifest_series=0 manifest_bytes=0
+[remote 12:37:13]   [scan_gpu:zenodo heartbeat] elapsed=760s manifest_series=0 manifest_bytes=0
+[remote 12:37:33]   [scan_gpu:zenodo heartbeat] elapsed=780s manifest_series=0 manifest_bytes=0
+[remote 12:37:53]   [scan_gpu:zenodo heartbeat] elapsed=800s manifest_series=0 manifest_bytes=0
+[remote 12:38:13]   [scan_gpu:zenodo heartbeat] elapsed=820s manifest_series=0 manifest_bytes=0
+[remote 12:38:33]   [scan_gpu:zenodo heartbeat] elapsed=840s manifest_series=0 manifest_bytes=0
+  [scan_gpu:zenodo] [scanner_gpu] device=cuda engines=12 seeds=4209 series=3220 (+6353 diffs) stage1=5440 verified_hits=0 elapsed=845.48s
+[remote 12:38:42] END [scan_gpu:zenodo]: rc=0 elapsed=849.1s
+[remote 12:38:42] RUN [harvest:dataverse]: /usr/bin/python3 -u /content/prng-forensics/src/harvester.py --sources dataverse --limit-per-source 120 --out /content/corpus/dataverse --blindspots /content/prng-forensics/blindspots.json --workers 16
+  [harvest:dataverse] [harvester 12:38:43] Loaded blindspots filter (/content/prng-forensics/blindspots.json): 579 DOIs, 158 PMCIDs, 25 Zenodo IDs, 500 titles
+  [harvest:dataverse] [harvester 12:38:43] === Discovering source='dataverse' (limit=120 papers/datasets) ===
+[remote 12:39:02]   [harvest:dataverse heartbeat] elapsed=20s manifest_series=739 manifest_bytes=3647644
+[remote 12:39:22]   [harvest:dataverse heartbeat] elapsed=40s manifest_series=1454 manifest_bytes=5896504
+  [harvest:dataverse] [harvester 12:39:35] Done source='dataverse': papers=86 files=86/120 series=2547 skipped_bl=0 elapsed=52.48s
+  [harvest:dataverse] [harvester 12:39:35] HARVEST COMPLETE: total_series=2547 files=86/120 manifest=/content/corpus/dataverse/manifest.jsonl (15938714 bytes) elapsed=52.49s
+[remote 12:39:35] END [harvest:dataverse]: rc=0 elapsed=52.8s
+[remote 12:39:35] RUN [scan_gpu:dataverse]: /usr/bin/python3 -u /content/prng-forensics/src/scanner_gpu.py --manifest /content/corpus/dataverse/manifest.jsonl --out-hits /content/results/hits_dataverse_c001.jsonl --summary-out /content/results/scan_summary_dataverse_c001.json --seed-tier tier_gpu_wide --engines core --stream-length 4096 --device cuda --blindspots /content/prng-forensics/blindspots.json --min-effective-trials 1.000e+14
+[remote 12:39:55]   [scan_gpu:dataverse heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 12:40:15]   [scan_gpu:dataverse heartbeat] elapsed=40s manifest_series=0 manifest_bytes=0
+[remote 12:40:35]   [scan_gpu:dataverse heartbeat] elapsed=60s manifest_series=0 manifest_bytes=0
+[remote 12:40:55]   [scan_gpu:dataverse heartbeat] elapsed=80s manifest_series=0 manifest_bytes=0
+[remote 12:41:15]   [scan_gpu:dataverse heartbeat] elapsed=100s manifest_series=0 manifest_bytes=0
+[remote 12:41:35]   [scan_gpu:dataverse heartbeat] elapsed=120s manifest_series=0 manifest_bytes=0
+[remote 12:41:55]   [scan_gpu:dataverse heartbeat] elapsed=140s manifest_series=0 manifest_bytes=0
+[remote 12:42:15]   [scan_gpu:dataverse heartbeat] elapsed=160s manifest_series=0 manifest_bytes=0
+[remote 12:42:35]   [scan_gpu:dataverse heartbeat] elapsed=180s manifest_series=0 manifest_bytes=0
+[remote 12:42:55]   [scan_gpu:dataverse heartbeat] elapsed=200s manifest_series=0 manifest_bytes=0
+[remote 12:43:15]   [scan_gpu:dataverse heartbeat] elapsed=220s manifest_series=0 manifest_bytes=0
+[remote 12:43:35]   [scan_gpu:dataverse heartbeat] elapsed=240s manifest_series=0 manifest_bytes=0
+[remote 12:43:55]   [scan_gpu:dataverse heartbeat] elapsed=260s manifest_series=0 manifest_bytes=0
+[remote 12:44:15]   [scan_gpu:dataverse heartbeat] elapsed=280s manifest_series=0 manifest_bytes=0
+[remote 12:44:35]   [scan_gpu:dataverse heartbeat] elapsed=300s manifest_series=0 manifest_bytes=0
+[remote 12:44:55]   [scan_gpu:dataverse heartbeat] elapsed=320s manifest_series=0 manifest_bytes=0
+[remote 12:45:15]   [scan_gpu:dataverse heartbeat] elapsed=340s manifest_series=0 manifest_bytes=0
+[remote 12:45:35]   [scan_gpu:dataverse heartbeat] elapsed=360s manifest_series=0 manifest_bytes=0
+[remote 12:45:55]   [scan_gpu:dataverse heartbeat] elapsed=380s manifest_series=0 manifest_bytes=0
+[remote 12:46:15]   [scan_gpu:dataverse heartbeat] elapsed=400s manifest_series=0 manifest_bytes=0
+[remote 12:46:35]   [scan_gpu:dataverse heartbeat] elapsed=420s manifest_series=0 manifest_bytes=0
+[remote 12:46:55]   [scan_gpu:dataverse heartbeat] elapsed=440s manifest_series=0 manifest_bytes=0
+[remote 12:47:15]   [scan_gpu:dataverse heartbeat] elapsed=460s manifest_series=0 manifest_bytes=0
+[remote 12:47:35]   [scan_gpu:dataverse heartbeat] elapsed=480s manifest_series=0 manifest_bytes=0
+[remote 12:47:55]   [scan_gpu:dataverse heartbeat] elapsed=500s manifest_series=0 manifest_bytes=0
+[remote 12:48:15]   [scan_gpu:dataverse heartbeat] elapsed=520s manifest_series=0 manifest_bytes=0
+[remote 12:48:35]   [scan_gpu:dataverse heartbeat] elapsed=540s manifest_series=0 manifest_bytes=0
+[remote 12:48:55]   [scan_gpu:dataverse heartbeat] elapsed=560s manifest_series=0 manifest_bytes=0
+[remote 12:49:15]   [scan_gpu:dataverse heartbeat] elapsed=580s manifest_series=0 manifest_bytes=0
+[remote 12:49:35]   [scan_gpu:dataverse heartbeat] elapsed=600s manifest_series=0 manifest_bytes=0
+[remote 12:49:55]   [scan_gpu:dataverse heartbeat] elapsed=620s manifest_series=0 manifest_bytes=0
+[remote 12:50:15]   [scan_gpu:dataverse heartbeat] elapsed=640s manifest_series=0 manifest_bytes=0
+[remote 12:50:35]   [scan_gpu:dataverse heartbeat] elapsed=660s manifest_series=0 manifest_bytes=0
+  [scan_gpu:dataverse] [scanner_gpu] device=cuda engines=12 seeds=4209 series=2547 (+5300 diffs) stage1=2080 verified_hits=0 elapsed=662.72s
+[remote 12:50:41] END [scan_gpu:dataverse]: rc=0 elapsed=666.1s
+[remote 12:50:41] RUN [harvest:figshare]: /usr/bin/python3 -u /content/prng-forensics/src/harvester.py --sources figshare --limit-per-source 120 --out /content/corpus/figshare --blindspots /content/prng-forensics/blindspots.json --workers 16
+  [harvest:figshare] [harvester 12:50:41] Loaded blindspots filter (/content/prng-forensics/blindspots.json): 579 DOIs, 158 PMCIDs, 25 Zenodo IDs, 500 titles
+  [harvest:figshare] [harvester 12:50:41] === Discovering source='figshare' (limit=120 papers/datasets) ===
+[remote 12:51:01]   [harvest:figshare heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 12:51:21]   [harvest:figshare heartbeat] elapsed=40s manifest_series=610 manifest_bytes=3141147
+[remote 12:51:41]   [harvest:figshare heartbeat] elapsed=60s manifest_series=1611 manifest_bytes=10521351
+[remote 12:52:01]   [harvest:figshare heartbeat] elapsed=80s manifest_series=2479 manifest_bytes=14422117
+[remote 12:52:21]   [harvest:figshare heartbeat] elapsed=100s manifest_series=2479 manifest_bytes=14422117
+[remote 12:52:41]   [harvest:figshare heartbeat] elapsed=120s manifest_series=2479 manifest_bytes=14422117
+[remote 12:53:01]   [harvest:figshare heartbeat] elapsed=140s manifest_series=2479 manifest_bytes=14422117
+  [harvest:figshare] [harvester 12:53:12] [figshare] list page=10 failed: code=403 err=curl_rc_22
+  [harvest:figshare] [harvester 12:53:12] Done source='figshare': papers=75 files=100/144 series=2702 skipped_bl=0 elapsed=150.89s
+  [harvest:figshare] [harvester 12:53:12] HARVEST COMPLETE: total_series=2702 files=100/144 manifest=/content/corpus/figshare/manifest.jsonl (16307453 bytes) elapsed=150.89s
+[remote 12:53:12] END [harvest:figshare]: rc=0 elapsed=151.1s
+[remote 12:53:12] RUN [scan_gpu:figshare]: /usr/bin/python3 -u /content/prng-forensics/src/scanner_gpu.py --manifest /content/corpus/figshare/manifest.jsonl --out-hits /content/results/hits_figshare_c001.jsonl --summary-out /content/results/scan_summary_figshare_c001.json --seed-tier tier_gpu_wide --engines core --stream-length 4096 --device cuda --blindspots /content/prng-forensics/blindspots.json --min-effective-trials 1.000e+14
+[remote 12:53:32]   [scan_gpu:figshare heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 12:53:52]   [scan_gpu:figshare heartbeat] elapsed=40s manifest_series=0 manifest_bytes=0
+[remote 12:54:12]   [scan_gpu:figshare heartbeat] elapsed=60s manifest_series=0 manifest_bytes=0
+[remote 12:54:32]   [scan_gpu:figshare heartbeat] elapsed=80s manifest_series=0 manifest_bytes=0
+[remote 12:54:52]   [scan_gpu:figshare heartbeat] elapsed=100s manifest_series=0 manifest_bytes=0
+[remote 12:55:12]   [scan_gpu:figshare heartbeat] elapsed=120s manifest_series=0 manifest_bytes=0
+[remote 12:55:32]   [scan_gpu:figshare heartbeat] elapsed=140s manifest_series=0 manifest_bytes=0
+[remote 12:55:52]   [scan_gpu:figshare heartbeat] elapsed=160s manifest_series=0 manifest_bytes=0
+[remote 12:56:12]   [scan_gpu:figshare heartbeat] elapsed=180s manifest_series=0 manifest_bytes=0
+[remote 12:56:32]   [scan_gpu:figshare heartbeat] elapsed=200s manifest_series=0 manifest_bytes=0
+[remote 12:56:52]   [scan_gpu:figshare heartbeat] elapsed=220s manifest_series=0 manifest_bytes=0
+[remote 12:57:12]   [scan_gpu:figshare heartbeat] elapsed=240s manifest_series=0 manifest_bytes=0
+[remote 12:57:32]   [scan_gpu:figshare heartbeat] elapsed=260s manifest_series=0 manifest_bytes=0
+[remote 12:57:52]   [scan_gpu:figshare heartbeat] elapsed=280s manifest_series=0 manifest_bytes=0
+[remote 12:58:12]   [scan_gpu:figshare heartbeat] elapsed=300s manifest_series=0 manifest_bytes=0
+[remote 12:58:32]   [scan_gpu:figshare heartbeat] elapsed=320s manifest_series=0 manifest_bytes=0
+[remote 12:58:52]   [scan_gpu:figshare heartbeat] elapsed=340s manifest_series=0 manifest_bytes=0
+[remote 12:59:12]   [scan_gpu:figshare heartbeat] elapsed=360s manifest_series=0 manifest_bytes=0
+[remote 12:59:32]   [scan_gpu:figshare heartbeat] elapsed=380s manifest_series=0 manifest_bytes=0
+[remote 12:59:52]   [scan_gpu:figshare heartbeat] elapsed=400s manifest_series=0 manifest_bytes=0
+[remote 13:00:12]   [scan_gpu:figshare heartbeat] elapsed=420s manifest_series=0 manifest_bytes=0
+[remote 13:00:32]   [scan_gpu:figshare heartbeat] elapsed=440s manifest_series=0 manifest_bytes=0
+[remote 13:00:52]   [scan_gpu:figshare heartbeat] elapsed=460s manifest_series=0 manifest_bytes=0
+[remote 13:01:12]   [scan_gpu:figshare heartbeat] elapsed=480s manifest_series=0 manifest_bytes=0
+[remote 13:01:32]   [scan_gpu:figshare heartbeat] elapsed=500s manifest_series=0 manifest_bytes=0
+[remote 13:01:52]   [scan_gpu:figshare heartbeat] elapsed=520s manifest_series=0 manifest_bytes=0
+[remote 13:02:12]   [scan_gpu:figshare heartbeat] elapsed=540s manifest_series=0 manifest_bytes=0
+[remote 13:02:32]   [scan_gpu:figshare heartbeat] elapsed=560s manifest_series=0 manifest_bytes=0
+[remote 13:02:52]   [scan_gpu:figshare heartbeat] elapsed=580s manifest_series=0 manifest_bytes=0
+[remote 13:03:12]   [scan_gpu:figshare heartbeat] elapsed=600s manifest_series=0 manifest_bytes=0
+[remote 13:03:32]   [scan_gpu:figshare heartbeat] elapsed=620s manifest_series=0 manifest_bytes=0
+[remote 13:03:52]   [scan_gpu:figshare heartbeat] elapsed=640s manifest_series=0 manifest_bytes=0
+[remote 13:04:12]   [scan_gpu:figshare heartbeat] elapsed=660s manifest_series=0 manifest_bytes=0
+[remote 13:04:32]   [scan_gpu:figshare heartbeat] elapsed=680s manifest_series=0 manifest_bytes=0
+[remote 13:04:52]   [scan_gpu:figshare heartbeat] elapsed=700s manifest_series=0 manifest_bytes=0
+  [scan_gpu:figshare] [scanner_gpu] device=cuda engines=12 seeds=4209 series=2702 (+4682 diffs) stage1=1437 verified_hits=0 elapsed=698.36s
+[remote 13:04:54] END [scan_gpu:figshare]: rc=0 elapsed=701.7s
+[remote 13:04:54] RUN [harvest:arxiv_data]: /usr/bin/python3 -u /content/prng-forensics/src/harvester.py --sources arxiv_data --limit-per-source 120 --out /content/corpus/arxiv_data --blindspots /content/prng-forensics/blindspots.json --workers 16
+  [harvest:arxiv_data] [harvester 13:04:54] Loaded blindspots filter (/content/prng-forensics/blindspots.json): 579 DOIs, 158 PMCIDs, 25 Zenodo IDs, 500 titles
+  [harvest:arxiv_data] [harvester 13:04:54] === Discovering source='arxiv_data' (limit=120 papers/datasets) ===
+[remote 13:05:14]   [harvest:arxiv_data heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 13:05:34]   [harvest:arxiv_data heartbeat] elapsed=40s manifest_series=0 manifest_bytes=0
+[remote 13:05:54]   [harvest:arxiv_data heartbeat] elapsed=60s manifest_series=0 manifest_bytes=0
+  [harvest:arxiv_data] [harvester 13:05:57] [arxiv_data] API cat=q-bio.QM failed: code=0 err=HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=20)
+[remote 13:06:14]   [harvest:arxiv_data heartbeat] elapsed=80s manifest_series=0 manifest_bytes=0
+[remote 13:06:34]   [harvest:arxiv_data heartbeat] elapsed=100s manifest_series=0 manifest_bytes=0
+[remote 13:06:54]   [harvest:arxiv_data heartbeat] elapsed=120s manifest_series=0 manifest_bytes=0
+  [harvest:arxiv_data] [harvester 13:07:01] [arxiv_data] API cat=stat.AP failed: code=0 err=HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=20)
+[remote 13:07:14]   [harvest:arxiv_data heartbeat] elapsed=140s manifest_series=0 manifest_bytes=0
+[remote 13:07:34]   [harvest:arxiv_data heartbeat] elapsed=160s manifest_series=0 manifest_bytes=0
+[remote 13:07:54]   [harvest:arxiv_data heartbeat] elapsed=180s manifest_series=0 manifest_bytes=0
+  [harvest:arxiv_data] [harvester 13:08:04] Done source='arxiv_data': papers=0 files=0/120 series=0 skipped_bl=0 elapsed=190.14s
+  [harvest:arxiv_data] [harvester 13:08:04] HARVEST COMPLETE: total_series=0 files=0/120 manifest=/content/corpus/arxiv_data/manifest.jsonl (0 bytes) elapsed=190.15s
+[remote 13:08:04] END [harvest:arxiv_data]: rc=0 elapsed=190.4s
+[remote 13:08:04] WARNING: no series harvested for source 'arxiv_data'; recording 0 scanned and continuing
+[remote 13:08:04] PIPELINE COMPLETE: stage=pilot_axes_2 sources=5 total_hits=0

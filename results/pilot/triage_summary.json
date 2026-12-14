@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-12-14T11:47:12+00:00",
+  "counts": {
+    "raw_hit_records": 5,
+    "stat_gate_rejected_hits": 0,
+    "blacklight_pre_rejected_hits": 0,
+    "unique_papers_triaged": 1,
+    "surviving_candidates": 1,
+    "excluded_after_metadata": 0,
+    "by_verdict": {
+      "excluded_statistical_gate": 0,
+      "excluded_blacklight_overlap": 0,
+      "candidate_net_new_undisclosed": 1
+    }
+  },
+  "surviving_slugs": [
+    {
+      "slug": "10_7717_peerj_22060",
+      "verdict": "candidate_net_new_undisclosed",
+      "doi": "10.7717/peerj.22060",
+      "pmcid": "PMC13863887",
+      "journal": "PeerJ",
+      "year": 2026,
+      "source_axis": "pmc_recent",
+      "generator": "numpy_mt19937_randn",
+      "seed": 500,
+      "transform": "raw",
+      "n_points": 203,
+      "p_adj": 1e-305,
+      "recipe_path": "recipes/10_7717_peerj_22060.py"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "chunks": 2,
+  "cuda_name": "Tesla T4",
+  "native_c_accelerated": true,
+  "seed_tier": "tier_common",
+  "num_engines": 17,
+  "engines": [
+    "numpy_mt19937_randn",
+    "numpy_mt19937_rand",
+    "numpy_pcg64_normal",
+    "numpy_pcg64_uniform",
+    "matlab_mt19937_randn",
+    "matlab_mt19937_rand",
+    "r_mt19937_rnorm",
+    "r_mt19937_runif",
+    "python_random_gauss",
+    "python_random_random",
+    "torch_cpu_randn",
+    "torch_cpu_rand",
+    "torch_cpu_randn_f64",
+    "torch_cpu_rand_f64",
+    "python_random_normalvariate",
+    "numpy_gen_mt19937_normal",
+    "java_random_gaussian"
+  ],
+  "num_seeds": 313,
+  "stream_length": 4096,
+  "input_series": 16860,
+  "replicate_diff_series": 32394,
+  "stage1_candidates": 1174,
+  "verified_hits": 0,
+  "effective_trials_total": 200000000000000.0,
+  "timing_s": {
+    "total": 518.93
+  }
+}

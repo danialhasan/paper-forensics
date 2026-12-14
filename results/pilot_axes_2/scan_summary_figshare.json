@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-14T13:04:54+00:00",
+  "device_requested": "cuda",
+  "fft_device": "cuda",
+  "cuda_name": "NVIDIA L4",
+  "native_c_accelerated": true,
+  "seed_tier": "tier_gpu_wide",
+  "num_engines": 12,
+  "engines": [
+    "numpy_mt19937_randn",
+    "numpy_mt19937_rand",
+    "numpy_pcg64_normal",
+    "numpy_pcg64_uniform",
+    "matlab_mt19937_randn",
+    "matlab_mt19937_rand",
+    "r_mt19937_rnorm",
+    "r_mt19937_runif",
+    "python_random_gauss",
+    "python_random_random",
+    "torch_cpu_randn",
+    "torch_cpu_rand"
+  ],
+  "num_seeds": 4209,
+  "stream_length": 4096,
+  "input_series": 2702,
+  "replicate_diff_series": 4682,
+  "eligible_series": {
+    "raw": 2682,
+    "replicate_diff": 4682,
+    "curve_noise": 1417,
+    "sorted": 2064
+  },
+  "effective_trials": 100000000000000.0,
+  "actual_trials": 3089764270080.0,
+  "stage1_candidates": 1437,
+  "verified_hits": 0,
+  "timing_s": {
+    "total": 698.356,
+    "generator_bank": 4.747,
+    "stage1_screen": 695.722,
+    "stage2_verify": 0.375
+  },
+  "manifest": "/content/corpus/figshare/manifest.jsonl",
+  "skipped_blindspot_series": 0
+}

@@ -1,0 +1,104 @@
+[remote 13:38:44] CUDA verified: NVIDIA L4 (22.03 GB), torch=2.14.1+cu130, smoke=58.246
+[remote 13:38:46] Installing lightweight missing packages: ['pypdf', 'pymupdf']
+[remote 13:38:57] RUN [harvest:pmc_recent]: /usr/bin/python3 -u /content/prng-forensics/src/harvester.py --sources pmc_recent --limit-per-source 4000 --out /content/corpus/pmc_recent --blindspots /content/prng-forensics/blindspots.json --workers 24
+  [harvest:pmc_recent] [harvester 13:38:57] Loaded blindspots filter (/content/prng-forensics/blindspots.json): 579 DOIs, 158 PMCIDs, 25 Zenodo IDs, 500 titles
+  [harvest:pmc_recent] [harvester 13:38:57] === Discovering source='pmc_recent' (limit=4000 papers/datasets) ===
+[remote 13:39:17]   [harvest:pmc_recent heartbeat] elapsed=20s manifest_series=1193 manifest_bytes=2421067
+[remote 13:39:37]   [harvest:pmc_recent heartbeat] elapsed=40s manifest_series=2843 manifest_bytes=8297453
+[remote 13:39:57]   [harvest:pmc_recent heartbeat] elapsed=60s manifest_series=5521 manifest_bytes=21008915
+[remote 13:40:17]   [harvest:pmc_recent heartbeat] elapsed=80s manifest_series=7047 manifest_bytes=25351238
+[remote 13:40:37]   [harvest:pmc_recent heartbeat] elapsed=100s manifest_series=8086 manifest_bytes=31851032
+[remote 13:40:57]   [harvest:pmc_recent heartbeat] elapsed=120s manifest_series=9216 manifest_bytes=35777993
+[remote 13:41:17]   [harvest:pmc_recent heartbeat] elapsed=140s manifest_series=11274 manifest_bytes=46559237
+[remote 13:41:38]   [harvest:pmc_recent heartbeat] elapsed=160s manifest_series=14864 manifest_bytes=63062065
+[remote 13:41:58]   [harvest:pmc_recent heartbeat] elapsed=180s manifest_series=16654 manifest_bytes=71405473
+[remote 13:42:18]   [harvest:pmc_recent heartbeat] elapsed=200s manifest_series=16654 manifest_bytes=71405473
+[remote 13:42:38]   [harvest:pmc_recent heartbeat] elapsed=220s manifest_series=19701 manifest_bytes=94638955
+[remote 13:42:58]   [harvest:pmc_recent heartbeat] elapsed=240s manifest_series=21877 manifest_bytes=100351250
+[remote 13:43:18]   [harvest:pmc_recent heartbeat] elapsed=260s manifest_series=23407 manifest_bytes=113884654
+[remote 13:43:38]   [harvest:pmc_recent heartbeat] elapsed=280s manifest_series=25313 manifest_bytes=123714508
+[remote 13:43:58]   [harvest:pmc_recent heartbeat] elapsed=301s manifest_series=27550 manifest_bytes=133034038
+[remote 13:44:19]   [harvest:pmc_recent heartbeat] elapsed=321s manifest_series=28390 manifest_bytes=138672443
+[remote 13:44:39]   [harvest:pmc_recent heartbeat] elapsed=341s manifest_series=29826 manifest_bytes=150333697
+[remote 13:44:59]   [harvest:pmc_recent heartbeat] elapsed=361s manifest_series=30798 manifest_bytes=159459317
+[remote 13:45:19]   [harvest:pmc_recent heartbeat] elapsed=381s manifest_series=32281 manifest_bytes=176182512
+[remote 13:45:40]   [harvest:pmc_recent heartbeat] elapsed=402s manifest_series=33827 manifest_bytes=182992887
+[remote 13:46:00]   [harvest:pmc_recent heartbeat] elapsed=422s manifest_series=35074 manifest_bytes=190936089
+[remote 13:46:20]   [harvest:pmc_recent heartbeat] elapsed=442s manifest_series=35879 manifest_bytes=199062529
+[remote 13:46:40]   [harvest:pmc_recent heartbeat] elapsed=462s manifest_series=36979 manifest_bytes=210672859
+[remote 13:47:01]   [harvest:pmc_recent heartbeat] elapsed=483s manifest_series=37889 manifest_bytes=220160610
+[remote 13:47:21]   [harvest:pmc_recent heartbeat] elapsed=503s manifest_series=39612 manifest_bytes=233614353
+[remote 13:47:41]   [harvest:pmc_recent heartbeat] elapsed=523s manifest_series=41748 manifest_bytes=245540695
+[remote 13:48:02]   [harvest:pmc_recent heartbeat] elapsed=544s manifest_series=44144 manifest_bytes=254685641
+[remote 13:48:22]   [harvest:pmc_recent heartbeat] elapsed=564s manifest_series=45375 manifest_bytes=262304442
+[remote 13:48:43]   [harvest:pmc_recent heartbeat] elapsed=584s manifest_series=47211 manifest_bytes=272754711
+[remote 13:49:03]   [harvest:pmc_recent heartbeat] elapsed=605s manifest_series=48254 manifest_bytes=278151883
+[remote 13:49:23]   [harvest:pmc_recent heartbeat] elapsed=625s manifest_series=50017 manifest_bytes=287743069
+[remote 13:49:44]   [harvest:pmc_recent heartbeat] elapsed=646s manifest_series=51178 manifest_bytes=299041301
+[remote 13:50:04]   [harvest:pmc_recent heartbeat] elapsed=666s manifest_series=52552 manifest_bytes=307934431
+[remote 13:50:25]   [harvest:pmc_recent heartbeat] elapsed=686s manifest_series=54358 manifest_bytes=316837494
+[remote 13:50:45]   [harvest:pmc_recent heartbeat] elapsed=707s manifest_series=55346 manifest_bytes=324489632
+[remote 13:51:05]   [harvest:pmc_recent heartbeat] elapsed=727s manifest_series=56668 manifest_bytes=327894298
+[remote 13:51:26]   [harvest:pmc_recent heartbeat] elapsed=748s manifest_series=59507 manifest_bytes=343127697
+[remote 13:51:46]   [harvest:pmc_recent heartbeat] elapsed=768s manifest_series=61209 manifest_bytes=348169099
+[remote 13:52:07]   [harvest:pmc_recent heartbeat] elapsed=789s manifest_series=65196 manifest_bytes=359378971
+[remote 13:52:27]   [harvest:pmc_recent heartbeat] elapsed=809s manifest_series=65918 manifest_bytes=364387756
+[remote 13:52:48]   [harvest:pmc_recent heartbeat] elapsed=830s manifest_series=69125 manifest_bytes=384252580
+[remote 13:53:08]   [harvest:pmc_recent heartbeat] elapsed=850s manifest_series=71840 manifest_bytes=392724854
+[remote 13:53:29]   [harvest:pmc_recent heartbeat] elapsed=871s manifest_series=73150 manifest_bytes=401006711
+[remote 13:53:50]   [harvest:pmc_recent heartbeat] elapsed=891s manifest_series=74478 manifest_bytes=407444874
+[remote 13:54:10]   [harvest:pmc_recent heartbeat] elapsed=912s manifest_series=76079 manifest_bytes=418440871
+[remote 13:54:31]   [harvest:pmc_recent heartbeat] elapsed=932s manifest_series=77917 manifest_bytes=429310668
+[remote 13:54:51]   [harvest:pmc_recent heartbeat] elapsed=953s manifest_series=79310 manifest_bytes=437782698
+[remote 13:55:12]   [harvest:pmc_recent heartbeat] elapsed=974s manifest_series=81207 manifest_bytes=449251364
+[remote 13:55:33]   [harvest:pmc_recent heartbeat] elapsed=994s manifest_series=82761 manifest_bytes=458148157
+[remote 13:55:53]   [harvest:pmc_recent heartbeat] elapsed=1015s manifest_series=85307 manifest_bytes=469867682
+[remote 13:56:14]   [harvest:pmc_recent heartbeat] elapsed=1036s manifest_series=85673 manifest_bytes=472099024
+[remote 13:56:35]   [harvest:pmc_recent heartbeat] elapsed=1056s manifest_series=87065 manifest_bytes=487485057
+[remote 13:56:55]   [harvest:pmc_recent heartbeat] elapsed=1077s manifest_series=89627 manifest_bytes=501150076
+[remote 13:57:16]   [harvest:pmc_recent heartbeat] elapsed=1097s manifest_series=90660 manifest_bytes=505663249
+[remote 13:57:37]   [harvest:pmc_recent heartbeat] elapsed=1118s manifest_series=91518 manifest_bytes=513585269
+[remote 13:57:57]   [harvest:pmc_recent heartbeat] elapsed=1139s manifest_series=93507 manifest_bytes=527965216
+[remote 13:58:18]   [harvest:pmc_recent heartbeat] elapsed=1160s manifest_series=96033 manifest_bytes=540335929
+[remote 13:58:39]   [harvest:pmc_recent heartbeat] elapsed=1180s manifest_series=97463 manifest_bytes=549937761
+[remote 13:59:00]   [harvest:pmc_recent heartbeat] elapsed=1201s manifest_series=97804 manifest_bytes=552157573
+  [harvest:pmc_recent] [harvester 13:59:11] Done source='pmc_recent': papers=3119 files=3789/5600 series=99862 skipped_bl=4 elapsed=1213.22s
+  [harvest:pmc_recent] [harvester 13:59:11] HARVEST COMPLETE: total_series=99862 files=3789/5600 manifest=/content/corpus/pmc_recent/manifest.jsonl (565268523 bytes) elapsed=1213.22s
+[remote 13:59:11] END [harvest:pmc_recent]: rc=0 elapsed=1213.6s
+[remote 13:59:12] RUN [scan_gpu:pmc_recent[1/9]]: /usr/bin/python3 -u /content/prng-forensics/src/scanner_gpu.py --manifest /content/corpus/pmc_recent/manifest_chunk_000.jsonl --out-hits /content/results/hits_pmc_recent_c001.jsonl --summary-out /content/results/scan_summary_pmc_recent_c001.json --seed-tier tier_common --engines extended --stream-length 4096 --device cuda --blindspots /content/prng-forensics/blindspots.json --min-effective-trials 1.000e+14
+[remote 13:59:32]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 13:59:52]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=40s manifest_series=0 manifest_bytes=0
+[remote 14:00:12]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=60s manifest_series=0 manifest_bytes=0
+[remote 14:00:32]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=80s manifest_series=0 manifest_bytes=0
+[remote 14:00:52]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=100s manifest_series=0 manifest_bytes=0
+[remote 14:01:12]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=120s manifest_series=0 manifest_bytes=0
+[remote 14:01:32]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=140s manifest_series=0 manifest_bytes=0
+[remote 14:01:52]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=160s manifest_series=0 manifest_bytes=0
+[remote 14:02:12]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=180s manifest_series=0 manifest_bytes=0
+[remote 14:02:32]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=200s manifest_series=0 manifest_bytes=0
+[remote 14:02:52]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=220s manifest_series=0 manifest_bytes=0
+[remote 14:03:12]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=240s manifest_series=0 manifest_bytes=0
+[remote 14:03:32]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=260s manifest_series=0 manifest_bytes=0
+[remote 14:03:52]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=280s manifest_series=0 manifest_bytes=0
+[remote 14:04:12]   [scan_gpu:pmc_recent[1/9] heartbeat] elapsed=300s manifest_series=0 manifest_bytes=0
+  [scan_gpu:pmc_recent[1/9]] [scanner_gpu] device=cuda engines=17 seeds=313 series=12000 (+22420 diffs) stage1=848 verified_hits=4 elapsed=311.41s
+[remote 14:04:28] END [scan_gpu:pmc_recent[1/9]]: rc=0 elapsed=316.0s
+[remote 14:04:28] RUN [scan_gpu:pmc_recent[2/9]]: /usr/bin/python3 -u /content/prng-forensics/src/scanner_gpu.py --manifest /content/corpus/pmc_recent/manifest_chunk_001.jsonl --out-hits /content/results/hits_pmc_recent_c002.jsonl --summary-out /content/results/scan_summary_pmc_recent_c002.json --seed-tier tier_common --engines extended --stream-length 4096 --device cuda --blindspots /content/prng-forensics/blindspots.json --min-effective-trials 1.000e+14
+[remote 14:04:48]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=20s manifest_series=0 manifest_bytes=0
+[remote 14:05:08]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=40s manifest_series=0 manifest_bytes=0
+[remote 14:05:28]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=60s manifest_series=0 manifest_bytes=0
+[remote 14:05:48]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=80s manifest_series=0 manifest_bytes=0
+[remote 14:06:08]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=100s manifest_series=0 manifest_bytes=0
+[remote 14:06:28]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=120s manifest_series=0 manifest_bytes=0
+[remote 14:06:48]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=140s manifest_series=0 manifest_bytes=0
+[remote 14:07:08]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=160s manifest_series=0 manifest_bytes=0
+[remote 14:07:28]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=180s manifest_series=0 manifest_bytes=0
+[remote 14:07:48]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=200s manifest_series=0 manifest_bytes=0
+[remote 14:08:08]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=220s manifest_series=0 manifest_bytes=0
+[remote 14:08:28]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=240s manifest_series=0 manifest_bytes=0
+[remote 14:08:48]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=260s manifest_series=0 manifest_bytes=0
+[remote 14:09:08]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=280s manifest_series=0 manifest_bytes=0
+[remote 14:09:28]   [scan_gpu:pmc_recent[2/9] heartbeat] elapsed=300s manifest_series=0 manifest_bytes=0
+  [scan_gpu:pmc_recent[2/9]] [scanner_gpu] device=cuda engines=17 seeds=313 series=12000 (+22862 diffs) stage1=1155 verified_hits=0 elapsed=297.67s
+[remote 14:09:31] END [scan_gpu:pmc_recent[2/9]]: rc=0 elapsed=302.3s
+[remote 14:09:31] RUN [scan_gpu:pmc_recent[3/9]]: /usr/bin/python3 -u /content/prng-forensics/src/scanner_gpu.py --manifest /content/corpus/pmc_recent/manifest_chunk_002.jsonl --out-hits /content/results/hits_pmc_recent_c003.jsonl --summary-out /content/results/scan_summary_pmc_recent_c003.json --seed-tier tier_common --engines extended --stream-length 4096 --device cuda --blindspots /content/prng-forensics/blindspots.json --min-effective-trials 1.000e+14

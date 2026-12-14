@@ -1,0 +1,140 @@
+{
+  "generated_utc": "2026-12-14T18:59:19+00:00",
+  "compute_budget": {
+    "baseline_balance_cu": 2401.25,
+    "final_balance_cu": 2389.9,
+    "total_cu_spent": 11.35,
+    "ledger_cumulative_cu_spent": 11.35,
+    "hard_global_cu_cap": 240.0,
+    "pct_of_hard_cap_used": 4.73,
+    "active_sessions_verified": 0
+  },
+  "unique_corpus_totals": {
+    "files_processed": 12223,
+    "files_with_clean_series": 7282,
+    "unique_papers_datasets_with_series": 5850,
+    "blacklight_overlaps_excluded_pre_download": 8,
+    "unique_raw_series": 207628,
+    "unique_replicate_diff_series": 380355,
+    "total_unique_series_including_diffs": 587983,
+    "total_stage1_candidates": 32987,
+    "total_stage2_hit_records_merged": 33,
+    "unique_papers_with_stage2_hits": 6,
+    "triage_by_verdict": {
+      "excluded_statistical_gate": 0,
+      "excluded_blacklight_overlap": 0,
+      "candidate_net_new_undisclosed": 2,
+      "excluded_disclosed_simulation": 2,
+      "needs_disclosure_context_review": 1,
+      "needs_manual_fulltext_review": 1
+    }
+  },
+  "per_axis": {
+    "pmc_recent_1380_1386": {
+      "stage": "main_pmc_full (+ pilot tier_gpu_wide 4209-seed subset)",
+      "files_processed": 5602,
+      "files_with_series": 3789,
+      "unique_papers_with_series": 3118,
+      "skipped_blacklight": 4,
+      "raw_series": 99752,
+      "replicate_diff_series": 185790,
+      "stage1_candidates": 10541,
+      "stage2_hits_unique_papers": 2,
+      "engines_tested": 17,
+      "wide_seed_pilot_series": 5262
+    },
+    "pmc_tail_1377_1379": {
+      "stage": "main_pmc_tail",
+      "files_processed": 2828,
+      "files_with_series": 1939,
+      "unique_papers_with_series": 1577,
+      "skipped_blacklight": 4,
+      "raw_series": 63876,
+      "replicate_diff_series": 113505,
+      "stage1_candidates": 5430,
+      "stage2_hits_unique_papers": 2,
+      "engines_tested": 17
+    },
+    "plos_recent": {
+      "stage": "main_repos_4k (+ pilot_axes_2 tier_gpu_wide 4209-seed subset)",
+      "files_processed": 1448,
+      "files_with_series": 637,
+      "unique_papers_with_series": 457,
+      "skipped_blacklight": 0,
+      "raw_series": 16860,
+      "replicate_diff_series": 32394,
+      "stage1_candidates": 3162,
+      "stage2_hits_unique_papers": 0,
+      "engines_tested": 17,
+      "wide_seed_pilot_series": 2941,
+      "null_95ci_upper_pct": 0.653
+    },
+    "zenodo": {
+      "stage": "main_repos_4k (+ pilot_axes_2 tier_gpu_wide 4209-seed subset)",
+      "files_processed": 1738,
+      "files_with_series": 576,
+      "unique_papers_with_series": 400,
+      "skipped_blacklight": 0,
+      "raw_series": 16739,
+      "replicate_diff_series": 30009,
+      "stage1_candidates": 7942,
+      "stage2_hits_unique_papers": 1,
+      "engines_tested": 17,
+      "wide_seed_pilot_series": 3220
+    },
+    "dataverse": {
+      "stage": "main_repos_4k (+ pilot_axes_2 tier_gpu_wide 4209-seed subset)",
+      "files_processed": 262,
+      "files_with_series": 187,
+      "unique_papers_with_series": 187,
+      "skipped_blacklight": 0,
+      "raw_series": 4387,
+      "replicate_diff_series": 8221,
+      "stage1_candidates": 2285,
+      "stage2_hits_unique_papers": 0,
+      "engines_tested": 17,
+      "wide_seed_pilot_series": 2547,
+      "null_95ci_upper_pct": 1.589
+    },
+    "figshare": {
+      "stage": "main_repos_4k (+ pilot_axes_2 tier_gpu_wide 4209-seed subset)",
+      "files_processed": 225,
+      "files_with_series": 154,
+      "unique_papers_with_series": 111,
+      "skipped_blacklight": 0,
+      "raw_series": 4175,
+      "replicate_diff_series": 7222,
+      "stage1_candidates": 1632,
+      "stage2_hits_unique_papers": 1,
+      "engines_tested": 17,
+      "wide_seed_pilot_series": 2702
+    },
+    "springer_recent": {
+      "stage": "pilot (tier_gpu_wide; KS-03 dropped from main after OpenAlex HTTP 401)",
+      "files_processed": null,
+      "files_with_series": null,
+      "unique_papers_with_series": null,
+      "skipped_blacklight": 0,
+      "raw_series": 1839,
+      "replicate_diff_series": 3214,
+      "stage1_candidates": 1995,
+      "stage2_hits_unique_papers": 0,
+      "engines_tested": 12,
+      "wide_seed_pilot_series": 1839,
+      "ks03_dropped": true
+    },
+    "arxiv_data": {
+      "stage": "pilot_axes_2 (KS-03 dropped: 120 probed, 0 series extracted due to export.arxiv.org timeouts)",
+      "files_processed": 120,
+      "files_with_series": 0,
+      "unique_papers_with_series": 0,
+      "skipped_blacklight": 0,
+      "raw_series": 0,
+      "replicate_diff_series": 0,
+      "stage1_candidates": 0,
+      "stage2_hits_unique_papers": 0,
+      "engines_tested": 0,
+      "ks03_dropped": true
+    }
+  }
+}

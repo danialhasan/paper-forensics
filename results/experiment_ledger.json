@@ -1,0 +1,587 @@
+{
+  "project": "prng-forensics",
+  "created_utc": "2026-12-14T09:55:05+00:00",
+  "baseline_balance_cu": 2401.25,
+  "baseline_active_sessions": 0,
+  "hard_global_cu_cap": 240.0,
+  "target_cu_range": [
+    20.0,
+    80.0
+  ],
+  "cumulative_cu_spent": 11.35,
+  "remaining_global_cu": 228.65,
+  "runs": [
+    {
+      "stage": "pilot",
+      "started_utc": "2026-12-14T10:24:06+00:00",
+      "sources": [
+        "pmc_recent",
+        "springer_recent",
+        "plos_recent",
+        "zenodo",
+        "dataverse",
+        "figshare",
+        "arxiv_data"
+      ],
+      "limit_per_source": 200,
+      "seed_tier": "tier_gpu_wide",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4"
+      ],
+      "effective_cu_cap": 12.0,
+      "cu_before": 2401.25,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2401.25,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2401.25 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T10:24:06+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "L4",
+      "high_mem": false,
+      "error": "RuntimeError: colab upload failed (rc=1): \n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Upload failed: File or directory not found: /content/prng_bundle.tgz\n",
+      "download_error": "RuntimeError: exec_short failed after 3 retries: \n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Session 'prng-forensics-gpu' not found.\n\n",
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Session 'prng-forensics-gpu' not found.",
+        "sessions_clean": false,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[?] gpu-l4-s-ase1b1-zj8qjggwmv0t | Hardware: L4 | Shape: Standard | Variant: GPU",
+        "checked_utc": "2026-12-14T10:29:33+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2401.25,
+        "rate_cu_per_hr": 2.73,
+        "active_assignments": 1,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2401.25 compute units\nUsage rate: 2.73/hr\nActive assignments: 1",
+        "checked_utc": "2026-12-14T10:29:34+00:00"
+      },
+      "cu_after": 2401.25,
+      "cu_spent": 0.0,
+      "finished_utc": "2026-12-14T10:29:34+00:00"
+    },
+    {
+      "stage": "pilot",
+      "started_utc": "2026-12-14T10:32:23+00:00",
+      "sources": [
+        "pmc_recent",
+        "springer_recent",
+        "plos_recent",
+        "zenodo",
+        "dataverse",
+        "figshare",
+        "arxiv_data"
+      ],
+      "limit_per_source": 200,
+      "seed_tier": "tier_gpu_wide",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4"
+      ],
+      "effective_cu_cap": 12.0,
+      "cu_before": 2401.25,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2401.25,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2401.25 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T10:32:23+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "L4",
+      "high_mem": false,
+      "error": "RuntimeError: colab upload failed after 4 attempts: \n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Upload failed: HTTPSConnectionPool(host='<redacted-colab-proxy>', port=443): Max retries exceeded with url: /api/contents/content/prng_bundle.tgz (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2427)')))\n",
+      "download_error": "RuntimeError: exec_short failed after 3 retries: \n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Session 'prng-forensics-gpu' not found.\n\n",
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Session 'prng-forensics-gpu' not found.",
+        "endpoint": "gpu-l4-s-ase1b0-267mtpoeeom60",
+        "sessions_clean": false,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[?] gpu-l4-s-ase1b0-267mtpoeeom60 | Hardware: L4 | Shape: Standard | Variant: GPU",
+        "checked_utc": "2026-12-14T10:35:56+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2401.25,
+        "rate_cu_per_hr": 2.73,
+        "active_assignments": 1,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2401.25 compute units\nUsage rate: 2.73/hr\nActive assignments: 1",
+        "checked_utc": "2026-12-14T10:35:56+00:00"
+      },
+      "cu_after": 2401.25,
+      "cu_spent": 0.0,
+      "finished_utc": "2026-12-14T10:35:56+00:00"
+    },
+    {
+      "stage": "pilot_aborted_var_shadow",
+      "started_utc": "2026-12-14T10:39:00+00:00",
+      "finished_utc": "2026-12-14T10:49:40+00:00",
+      "assigned_gpu_tier": "L4",
+      "cu_before": 2401.25,
+      "cu_after": 2400.92,
+      "cu_spent": 0.33,
+      "notes": "Live L4 CUDA audit passed 6/6 canaries + 0/200 nulls in 2.6s; harvested 5262 pmc_recent series in 61s; canceled cleanly after catching scanner variable shadow bug in remote_pipeline.py"
+    },
+    {
+      "stage": "pilot",
+      "started_utc": "2026-12-14T10:49:50+00:00",
+      "sources": [
+        "pmc_recent",
+        "springer_recent",
+        "plos_recent",
+        "zenodo",
+        "dataverse",
+        "figshare",
+        "arxiv_data"
+      ],
+      "limit_per_source": 200,
+      "seed_tier": "tier_gpu_wide",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4"
+      ],
+      "effective_cu_cap": 12.0,
+      "cu_before": 2400.92,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2400.92,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2400.92 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T10:49:50+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "L4",
+      "high_mem": false,
+      "remote_exec": {
+        "exit_code": -15,
+        "elapsed_s": 3035.3,
+        "deadlock_detected": false,
+        "budget_stopped": false,
+        "last_gpu_sample": {
+          "gpu_util": 99,
+          "mem_used_mib": 5814,
+          "mem_total_mib": 23034
+        }
+      },
+      "download": {
+        "extracted_count": 10,
+        "stage_dir": "results/pilot"
+      },
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Stopping session 'prng-forensics-gpu'...\n[colab] Session terminated.",
+        "endpoint": "gpu-l4-s-ass1a1-14kwri5rwn0v9",
+        "sessions_clean": true,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+        "checked_utc": "2026-12-14T11:46:17+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2398.56,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2398.56 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T11:46:18+00:00"
+      },
+      "cu_after": 2398.56,
+      "cu_spent": 2.36,
+      "finished_utc": "2026-12-14T11:46:18+00:00",
+      "merged_total_raw_hits": 5
+    },
+    {
+      "stage": "pilot_axes_2",
+      "started_utc": "2026-12-14T11:48:33+00:00",
+      "sources": [
+        "plos_recent",
+        "zenodo",
+        "dataverse",
+        "figshare",
+        "arxiv_data"
+      ],
+      "limit_per_source": 120,
+      "seed_tier": "tier_gpu_wide",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4"
+      ],
+      "effective_cu_cap": 18.0,
+      "cu_before": 2398.56,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2398.56,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2398.56 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T11:48:33+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "L4",
+      "high_mem": false,
+      "remote_exec": {
+        "exit_code": 0,
+        "elapsed_s": 3687.0,
+        "deadlock_detected": false,
+        "budget_stopped": false,
+        "last_gpu_sample": {
+          "gpu_util": 0,
+          "mem_used_mib": 0,
+          "mem_total_mib": 23034
+        }
+      },
+      "download": {
+        "extracted_count": 13,
+        "stage_dir": "results/pilot_axes_2"
+      },
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Stopping session 'prng-forensics-gpu'...\n[colab] Session terminated.",
+        "endpoint": "gpu-l4-s-ass1b0-3ha8zvhup5r21",
+        "sessions_clean": true,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+        "checked_utc": "2026-12-14T13:08:59+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2395.99,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2395.99 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T13:09:00+00:00"
+      },
+      "cu_after": 2395.99,
+      "cu_spent": 2.57,
+      "finished_utc": "2026-12-14T13:09:00+00:00",
+      "merged_total_raw_hits": 5
+    },
+    {
+      "stage": "main_pmc_5k",
+      "started_utc": "2026-12-14T13:09:38+00:00",
+      "sources": [
+        "pmc_recent"
+      ],
+      "limit_per_source": 5000,
+      "seed_tier": "tier_common",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4"
+      ],
+      "effective_cu_cap": 35.0,
+      "cu_before": 2395.99,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2395.99,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2395.99 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T13:09:38+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "error": "RuntimeError: No Colab GPU capacity across ('G4', 'H100', 'A100', 'L4') after 8 round(s)",
+      "teardown": {
+        "stop_rc": null,
+        "stop_msg": "",
+        "endpoint": null,
+        "sessions_clean": true,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+        "checked_utc": "2026-12-14T13:33:51+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2395.76,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2395.76 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T13:33:52+00:00"
+      },
+      "cu_after": 2395.76,
+      "cu_spent": 0.23,
+      "finished_utc": "2026-12-14T13:33:52+00:00",
+      "merged_total_raw_hits": 5
+    },
+    {
+      "stage": "main_campaign_8k_interrupted",
+      "started_utc": "2026-12-14T13:34:00+00:00",
+      "finished_utc": "2026-12-14T14:12:40+00:00",
+      "assigned_gpu_tier": "L4",
+      "cu_before": 2395.76,
+      "cu_after": 2393.17,
+      "cu_spent": 2.59,
+      "notes": "Harvested 3,119 pmc_recent papers (99,862 series) in 20.2m; scanned chunks 1-2/9 (24,000 series + 45,282 diffs, 17 extended engines x 313 seeds -> re-confirmed 4 seed=500 hits on PMC13863887, 0 FP) before local task-324 cancel at 09:12 EST. Colab VM auto-terminated cleanly (0 active sessions)."
+    },
+    {
+      "stage": "main_pmc_full",
+      "started_utc": "2026-12-14T16:02:40+00:00",
+      "sources": [
+        "pmc_recent:4000"
+      ],
+      "limit_per_source": 300,
+      "seed_tier": "tier_common",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4",
+        "T4"
+      ],
+      "effective_cu_cap": 35.0,
+      "cu_before": 2393.17,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2393.17,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2393.17 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T16:02:40+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "T4",
+      "high_mem": false,
+      "remote_exec": {
+        "exit_code": 0,
+        "elapsed_s": 4452.9,
+        "deadlock_detected": false,
+        "budget_stopped": false,
+        "last_gpu_sample": {
+          "gpu_util": 0,
+          "mem_used_mib": 0,
+          "mem_total_mib": 15360
+        }
+      },
+      "download": {
+        "extracted_count": 7,
+        "stage_dir": "results/main_pmc_full"
+      },
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Stopping session 'prng-forensics-gpu'...\n[colab] Session terminated.",
+        "endpoint": "gpu-t4-s-usw4a1-3qwm60hhj5ln9",
+        "sessions_clean": true,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+        "checked_utc": "2026-12-14T17:19:42+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2391.55,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2391.55 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T17:19:42+00:00"
+      },
+      "cu_after": 2391.55,
+      "cu_spent": 1.62,
+      "finished_utc": "2026-12-14T17:19:42+00:00",
+      "merged_total_raw_hits": 16
+    },
+    {
+      "stage": "main_repos_4k",
+      "started_utc": "2026-12-14T17:20:52+00:00",
+      "sources": [
+        "plos_recent:1000",
+        "zenodo:1000",
+        "dataverse:1000",
+        "figshare:1000"
+      ],
+      "limit_per_source": 300,
+      "seed_tier": "tier_common",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4",
+        "T4"
+      ],
+      "effective_cu_cap": 40.0,
+      "cu_before": 2391.55,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2391.55,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2391.55 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T17:20:52+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "T4",
+      "high_mem": false,
+      "remote_exec": {
+        "exit_code": 0,
+        "elapsed_s": 2360.1,
+        "deadlock_detected": false,
+        "budget_stopped": false,
+        "last_gpu_sample": {
+          "gpu_util": 0,
+          "mem_used_mib": 0,
+          "mem_total_mib": 15360
+        }
+      },
+      "download": {
+        "extracted_count": 13,
+        "stage_dir": "results/main_repos_4k"
+      },
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Stopping session 'prng-forensics-gpu'...\n[colab] Session terminated.",
+        "endpoint": "gpu-t4-s-usc1a0-2g433936g09wx",
+        "sessions_clean": true,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+        "checked_utc": "2026-12-14T18:02:57+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2390.89,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2390.89 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T18:02:57+00:00"
+      },
+      "cu_after": 2390.89,
+      "cu_spent": 0.66,
+      "finished_utc": "2026-12-14T18:02:57+00:00",
+      "merged_total_raw_hits": 18
+    },
+    {
+      "stage": "main_pmc_tail",
+      "started_utc": "2026-12-14T18:06:48+00:00",
+      "sources": [
+        "pmc_tail:4000"
+      ],
+      "limit_per_source": 300,
+      "seed_tier": "tier_common",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4",
+        "T4"
+      ],
+      "effective_cu_cap": 30.0,
+      "cu_before": 2390.89,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2390.89,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2390.89 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T18:06:48+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "G4",
+      "high_mem": false,
+      "remote_exec": {
+        "exit_code": 0,
+        "elapsed_s": 47.1,
+        "deadlock_detected": false,
+        "budget_stopped": false,
+        "last_gpu_sample": {
+          "gpu_util": 0,
+          "mem_used_mib": 0,
+          "mem_total_mib": 97887
+        }
+      },
+      "download": {
+        "extracted_count": 7,
+        "stage_dir": "results/main_pmc_tail"
+      },
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Stopping session 'prng-forensics-gpu'...\n[colab] Session terminated.",
+        "endpoint": "gpu-g4-s-euw4a0-20emjxxxib5c4",
+        "sessions_clean": true,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+        "checked_utc": "2026-12-14T18:07:47+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2390.89,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2390.89 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T18:07:47+00:00"
+      },
+      "cu_after": 2390.89,
+      "cu_spent": 0.0,
+      "finished_utc": "2026-12-14T18:07:47+00:00",
+      "merged_total_raw_hits": 18
+    },
+    {
+      "stage": "main_pmc_tail",
+      "started_utc": "2026-12-14T18:08:07+00:00",
+      "sources": [
+        "pmc_tail:4000"
+      ],
+      "limit_per_source": 300,
+      "seed_tier": "tier_common",
+      "requested_gpus": [
+        "G4",
+        "H100",
+        "A100",
+        "L4",
+        "T4"
+      ],
+      "effective_cu_cap": 30.0,
+      "cu_before": 2390.89,
+      "usage_before": {
+        "rc": 0,
+        "balance_cu": 2390.89,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2390.89 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T18:08:07+00:00"
+      },
+      "cfg_path": "$TMPDIR/colab-prng.json",
+      "assigned_gpu_tier": "T4",
+      "high_mem": false,
+      "remote_exec": {
+        "exit_code": 0,
+        "elapsed_s": 2779.5,
+        "deadlock_detected": false,
+        "budget_stopped": false,
+        "last_gpu_sample": {
+          "gpu_util": 0,
+          "mem_used_mib": 0,
+          "mem_total_mib": 15360
+        }
+      },
+      "download": {
+        "extracted_count": 7,
+        "stage_dir": "results/main_pmc_tail"
+      },
+      "teardown": {
+        "stop_rc": 0,
+        "stop_msg": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Stopping session 'prng-forensics-gpu'...\n[colab] Session terminated.",
+        "endpoint": "gpu-t4-s-usc1f2-cfbg8e4wo623",
+        "sessions_clean": true,
+        "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+        "checked_utc": "2026-12-14T18:57:11+00:00"
+      },
+      "usage_after": {
+        "rc": 0,
+        "balance_cu": 2389.9,
+        "rate_cu_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2389.90 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "checked_utc": "2026-12-14T18:57:12+00:00"
+      },
+      "cu_after": 2389.9,
+      "cu_spent": 0.99,
+      "finished_utc": "2026-12-14T18:57:12+00:00",
+      "merged_total_raw_hits": 33
+    }
+  ],
+  "updated_utc": "2026-12-14T18:57:12+00:00"
+}

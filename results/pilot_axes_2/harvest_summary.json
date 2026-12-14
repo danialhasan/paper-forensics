@@ -1,0 +1,240 @@
+{
+  "stage": "pilot_axes_2",
+  "updated_utc": "2026-12-14T13:08:04+00:00",
+  "sources": {
+    "plos_recent": {
+      "rc": 0,
+      "elapsed_s": 161.44,
+      "manifest": "/content/corpus/plos_recent/manifest.jsonl",
+      "manifest_bytes": 18120434,
+      "stats": {
+        "started_utc": "2026-12-14T12:07:45+00:00",
+        "sources": [
+          "plos_recent"
+        ],
+        "limit_per_source": 120,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 2941,
+        "total_files_processed": 299,
+        "total_files_with_series": 129,
+        "total_bytes_downloaded": 175798019,
+        "total_skipped_blacklight": 0,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 1527,
+        "per_source": {
+          "plos_recent": {
+            "candidates_discovered": 299,
+            "files_processed": 299,
+            "files_with_series": 129,
+            "unique_papers_with_series": 79,
+            "series_extracted": 2941,
+            "bytes_downloaded": 175798019,
+            "skipped_blacklight": 0,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 1527,
+            "status_counts": {
+              "ok": 129,
+              "parsed_zero_series": 148,
+              "skipped_non_tabular_magic": 17,
+              "download_failed:too_large:29470034": 1,
+              "download_failed:too_large:22799879": 1,
+              "download_failed:too_large:52846775": 1,
+              "download_failed:too_large:71173681": 1,
+              "download_failed:too_large:16816768": 1
+            },
+            "elapsed_s": 161.21
+          }
+        },
+        "finished_utc": "2026-12-14T12:10:26+00:00",
+        "elapsed_s": 161.21,
+        "manifest_path": "/content/corpus/plos_recent/manifest.jsonl",
+        "manifest_bytes": 18120434
+      }
+    },
+    "zenodo": {
+      "rc": 0,
+      "elapsed_s": 89.56,
+      "manifest": "/content/corpus/zenodo/manifest.jsonl",
+      "manifest_bytes": 25189087,
+      "stats": {
+        "started_utc": "2026-12-14T12:23:04+00:00",
+        "sources": [
+          "zenodo"
+        ],
+        "limit_per_source": 120,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 3220,
+        "total_files_processed": 219,
+        "total_files_with_series": 107,
+        "total_bytes_downloaded": 113413843,
+        "total_skipped_blacklight": 0,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 3981,
+        "per_source": {
+          "zenodo": {
+            "candidates_discovered": 219,
+            "files_processed": 219,
+            "files_with_series": 107,
+            "unique_papers_with_series": 66,
+            "series_extracted": 3220,
+            "bytes_downloaded": 113413843,
+            "skipped_blacklight": 0,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 3981,
+            "status_counts": {
+              "ok": 107,
+              "parsed_zero_series": 32,
+              "download_failed:http_429": 80
+            },
+            "elapsed_s": 89.3
+          }
+        },
+        "finished_utc": "2026-12-14T12:24:33+00:00",
+        "elapsed_s": 89.3,
+        "manifest_path": "/content/corpus/zenodo/manifest.jsonl",
+        "manifest_bytes": 25189087
+      }
+    },
+    "dataverse": {
+      "rc": 0,
+      "elapsed_s": 52.76,
+      "manifest": "/content/corpus/dataverse/manifest.jsonl",
+      "manifest_bytes": 15938714,
+      "stats": {
+        "started_utc": "2026-12-14T12:38:43+00:00",
+        "sources": [
+          "dataverse"
+        ],
+        "limit_per_source": 120,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 2547,
+        "total_files_processed": 120,
+        "total_files_with_series": 86,
+        "total_bytes_downloaded": 93117696,
+        "total_skipped_blacklight": 0,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 5484,
+        "per_source": {
+          "dataverse": {
+            "candidates_discovered": 120,
+            "files_processed": 120,
+            "files_with_series": 86,
+            "unique_papers_with_series": 86,
+            "series_extracted": 2547,
+            "bytes_downloaded": 93117696,
+            "skipped_blacklight": 0,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 5484,
+            "status_counts": {
+              "ok": 86,
+              "parsed_zero_series": 27,
+              "download_failed:curl_rc_22": 4,
+              "download_failed:http_400": 3
+            },
+            "elapsed_s": 52.48
+          }
+        },
+        "finished_utc": "2026-12-14T12:39:35+00:00",
+        "elapsed_s": 52.49,
+        "manifest_path": "/content/corpus/dataverse/manifest.jsonl",
+        "manifest_bytes": 15938714
+      }
+    },
+    "figshare": {
+      "rc": 0,
+      "elapsed_s": 151.13,
+      "manifest": "/content/corpus/figshare/manifest.jsonl",
+      "manifest_bytes": 16307453,
+      "stats": {
+        "started_utc": "2026-12-14T12:50:41+00:00",
+        "sources": [
+          "figshare"
+        ],
+        "limit_per_source": 120,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 2702,
+        "total_files_processed": 144,
+        "total_files_with_series": 100,
+        "total_bytes_downloaded": 81050812,
+        "total_skipped_blacklight": 0,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 2249,
+        "per_source": {
+          "figshare": {
+            "candidates_discovered": 144,
+            "files_processed": 144,
+            "files_with_series": 100,
+            "unique_papers_with_series": 75,
+            "series_extracted": 2702,
+            "bytes_downloaded": 81050812,
+            "skipped_blacklight": 0,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 2249,
+            "status_counts": {
+              "ok": 100,
+              "parsed_zero_series": 44
+            },
+            "elapsed_s": 150.89
+          }
+        },
+        "finished_utc": "2026-12-14T12:53:12+00:00",
+        "elapsed_s": 150.89,
+        "manifest_path": "/content/corpus/figshare/manifest.jsonl",
+        "manifest_bytes": 16307453
+      }
+    },
+    "arxiv_data": {
+      "rc": 0,
+      "elapsed_s": 190.38,
+      "manifest": "/content/corpus/arxiv_data/manifest.jsonl",
+      "manifest_bytes": 0,
+      "stats": {
+        "started_utc": "2026-12-14T13:04:54+00:00",
+        "sources": [
+          "arxiv_data"
+        ],
+        "limit_per_source": 120,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 0,
+        "total_files_processed": 120,
+        "total_files_with_series": 0,
+        "total_bytes_downloaded": 399955295,
+        "total_skipped_blacklight": 0,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 0,
+        "per_source": {
+          "arxiv_data": {
+            "candidates_discovered": 120,
+            "files_processed": 120,
+            "files_with_series": 0,
+            "unique_papers_with_series": 0,
+            "series_extracted": 0,
+            "bytes_downloaded": 399955295,
+            "skipped_blacklight": 0,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 0,
+            "status_counts": {
+              "parsed_zero_series": 77,
+              "skipped_non_tabular_magic": 33,
+              "download_failed:too_large:17035052": 1,
+              "download_failed:too_large:15841901": 1,
+              "download_failed:too_large:18319115": 1,
+              "download_failed:too_large:34452562": 1,
+              "download_failed:too_large:46294349": 1,
+              "download_failed:too_large:48483391": 1,
+              "download_failed:too_large:26184870": 1,
+              "download_failed:too_large:18373931": 1,
+              "download_failed:too_large:21122238": 1,
+              "download_failed:too_large:19384995": 1
+            },
+            "elapsed_s": 190.14
+          }
+        },
+        "finished_utc": "2026-12-14T13:08:04+00:00",
+        "elapsed_s": 190.15,
+        "manifest_path": "/content/corpus/arxiv_data/manifest.jsonl",
+        "manifest_bytes": 0
+      }
+    }
+  }
+}

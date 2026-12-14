@@ -1,0 +1,58 @@
+{
+  "stage": "main_pmc_tail",
+  "updated_utc": "2026-12-14T18:56:54+00:00",
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "cuda_smoke_sum": 69.8025
+  },
+  "seed_tier": "tier_common",
+  "total_hits": 15,
+  "sources": {
+    "pmc_tail": {
+      "rc": 0,
+      "elapsed_s": 1958.38,
+      "hits": 15,
+      "chunks": 6,
+      "stats": {
+        "chunks": 6,
+        "cuda_name": "Tesla T4",
+        "native_c_accelerated": true,
+        "seed_tier": "tier_common",
+        "num_engines": 17,
+        "engines": [
+          "numpy_mt19937_randn",
+          "numpy_mt19937_rand",
+          "numpy_pcg64_normal",
+          "numpy_pcg64_uniform",
+          "matlab_mt19937_randn",
+          "matlab_mt19937_rand",
+          "r_mt19937_rnorm",
+          "r_mt19937_runif",
+          "python_random_gauss",
+          "python_random_random",
+          "torch_cpu_randn",
+          "torch_cpu_rand",
+          "torch_cpu_randn_f64",
+          "torch_cpu_rand_f64",
+          "python_random_normalvariate",
+          "numpy_gen_mt19937_normal",
+          "java_random_gaussian"
+        ],
+        "num_seeds": 313,
+        "stream_length": 4096,
+        "input_series": 63876,
+        "replicate_diff_series": 113505,
+        "stage1_candidates": 5430,
+        "verified_hits": 15,
+        "effective_trials_total": 600000000000000.0,
+        "timing_s": {
+          "total": 1958.38
+        }
+      }
+    }
+  }
+}

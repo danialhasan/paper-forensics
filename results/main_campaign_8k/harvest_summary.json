@@ -1,0 +1,52 @@
+{
+  "stage": "main_campaign_8k",
+  "updated_utc": "2026-12-14T13:59:11+00:00",
+  "sources": {
+    "pmc_recent": {
+      "rc": 0,
+      "elapsed_s": 1213.57,
+      "manifest": "/content/corpus/pmc_recent/manifest.jsonl",
+      "manifest_bytes": 565268523,
+      "stats": {
+        "started_utc": "2026-12-14T13:38:57+00:00",
+        "sources": [
+          "pmc_recent"
+        ],
+        "limit_per_source": 4000,
+        "blindspots_path": "/content/prng-forensics/blindspots.json",
+        "total_series_extracted": 99862,
+        "total_files_processed": 5600,
+        "total_files_with_series": 3789,
+        "total_bytes_downloaded": 2859105950,
+        "total_skipped_blacklight": 4,
+        "total_skipped_retracted": 0,
+        "total_rejected_degenerate": 49173,
+        "per_source": {
+          "pmc_recent": {
+            "candidates_discovered": 5600,
+            "files_processed": 5600,
+            "files_with_series": 3789,
+            "unique_papers_with_series": 3119,
+            "series_extracted": 99862,
+            "bytes_downloaded": 2859105950,
+            "skipped_blacklight": 4,
+            "skipped_retracted": 0,
+            "rejected_degenerate": 49173,
+            "status_counts": {
+              "ok": 3789,
+              "parsed_zero_series": 1807,
+              "skipped_blacklight:doi:10.1038/s41467-026-79205-1": 1,
+              "skipped_blacklight:doi:10.1038/s41467-026-79605-3": 1,
+              "skipped_blacklight:doi:10.1038/s41467-026-78646-y": 2
+            },
+            "elapsed_s": 1213.22
+          }
+        },
+        "finished_utc": "2026-12-14T13:59:11+00:00",
+        "elapsed_s": 1213.22,
+        "manifest_path": "/content/corpus/pmc_recent/manifest.jsonl",
+        "manifest_bytes": 565268523
+      }
+    }
+  }
+}

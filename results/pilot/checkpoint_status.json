@@ -1,0 +1,30 @@
+{
+  "stage": "pilot",
+  "started_utc": "2026-12-14T10:54:03+00:00",
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA L4",
+    "gpu_vram_gb": 22.03,
+    "cuda_smoke_sum": 74.8682
+  },
+  "sources_requested": [
+    "pmc_recent",
+    "springer_recent",
+    "plos_recent",
+    "zenodo",
+    "dataverse",
+    "figshare",
+    "arxiv_data"
+  ],
+  "limit_per_source": 200,
+  "seed_tier": "tier_gpu_wide",
+  "sources_completed": [
+    "pmc_recent",
+    "springer_recent"
+  ],
+  "total_hits": 5,
+  "current_phase": "scan_gpu:plos_recent (3/7)",
+  "cold_audit_gpu_rc": 0
+}

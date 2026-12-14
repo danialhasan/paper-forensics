@@ -1,0 +1,47 @@
+{
+  "stage": "main_pmc_5k",
+  "started_utc": "2026-12-14T13:09:38+00:00",
+  "sources": [
+    "pmc_recent"
+  ],
+  "limit_per_source": 5000,
+  "seed_tier": "tier_common",
+  "requested_gpus": [
+    "G4",
+    "H100",
+    "A100",
+    "L4"
+  ],
+  "effective_cu_cap": 35.0,
+  "cu_before": 2395.99,
+  "usage_before": {
+    "rc": 0,
+    "balance_cu": 2395.99,
+    "rate_cu_per_hr": 0.0,
+    "active_assignments": 0,
+    "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2395.99 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+    "checked_utc": "2026-12-14T13:09:38+00:00"
+  },
+  "cfg_path": "$TMPDIR/colab-prng.json",
+  "error": "RuntimeError: No Colab GPU capacity across ('G4', 'H100', 'A100', 'L4') after 8 round(s)",
+  "teardown": {
+    "stop_rc": null,
+    "stop_msg": "",
+    "endpoint": null,
+    "sessions_clean": true,
+    "sessions_raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions found on server.",
+    "checked_utc": "2026-12-14T13:33:51+00:00"
+  },
+  "usage_after": {
+    "rc": 0,
+    "balance_cu": 2395.76,
+    "rate_cu_per_hr": 0.0,
+    "active_assignments": 0,
+    "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2395.76 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+    "checked_utc": "2026-12-14T13:33:52+00:00"
+  },
+  "cu_after": 2395.76,
+  "cu_spent": 0.23,
+  "finished_utc": "2026-12-14T13:33:52+00:00",
+  "merged_total_raw_hits": 5
+}

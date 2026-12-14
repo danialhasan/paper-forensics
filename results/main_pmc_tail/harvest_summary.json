@@ -1,0 +1,33 @@
+{
+  "stage": "main_pmc_tail",
+  "updated_utc": "2026-12-14T18:24:14+00:00",
+  "sources": {
+    "pmc_tail": {
+      "rc": 0,
+      "elapsed_s": 783.88,
+      "manifest": "/content/corpus/pmc_tail/manifest.jsonl",
+      "manifest_bytes": 337570979,
+      "stats": {
+        "sources": [
+          "pmc_tail"
+        ],
+        "limit_per_source": 4000,
+        "total_series_extracted": 63876,
+        "total_files_processed": 2828,
+        "total_files_with_series": 1939,
+        "unique_papers_with_series": 1577,
+        "total_bytes_downloaded": 1673737377,
+        "total_skipped_blacklight": 4,
+        "total_rejected_degenerate": 23438,
+        "status_counts": {
+          "ok": 1939,
+          "parsed_zero_series": 885,
+          "skipped_blacklight:doi:10.1038/s41467-026-78646-y": 2,
+          "skipped_blacklight:doi:10.1038/s41467-026-76388-5": 1,
+          "skipped_blacklight:doi:10.1038/s41467-026-78861-7": 1
+        },
+        "elapsed_s": 783.5
+      }
+    }
+  }
+}

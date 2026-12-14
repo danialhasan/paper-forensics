@@ -1,0 +1,365 @@
+{
+  "audit_gate": "Gate 3 - Blind Primary-Source Verification",
+  "auditor": "verifier",
+  "audited_utc": "2026-12-14T19:15:00+00:00",
+  "protocol_standard": "AI Science Protocol v2.1 (program.md)",
+  "framing_policy": "Strictly neutral scientific record reporting mathematical sequence matches and verified presence or absence of methodological disclosure only; zero claims of intent or misconduct.",
+  "compute_and_hygiene_audit": {
+    "status": "PASS",
+    "baseline_balance_cu": 2401.25,
+    "verified_live_balance_cu": 2389.9,
+    "total_cu_spent": 11.35,
+    "ledger_sum_cu_spent": 11.35,
+    "hard_global_cu_cap": 240.0,
+    "pct_of_hard_cap_used": 4.73,
+    "live_active_colab_sessions": 0,
+    "tmp_colab_config_removed": true,
+    "ip_isolation_proprietary_matches": 0,
+    "raw_hits_accounted": {
+      "raw_hits_jsonl_rows": 33,
+      "triage_candidates_hit_rows": 33,
+      "unaccounted_rows": 0
+    },
+    "non_blocking_hygiene_notes": [
+      "results/experiment_ledger.json line 101 failed-upload exception URL scrubbed before public repository release.",
+      "recipes/10_5281_zenodo_18442132.py corresponds to a dataset ruled excluded_synthetic_engineering_test_system; label or exclude it from headline undisclosed empirical findings figures and summaries."
+    ]
+  },
+  "corpus_funnel_verified": {
+    "unique_papers_datasets_with_series": 5850,
+    "files_processed": 12223,
+    "files_with_clean_series": 7282,
+    "blacklight_overlaps_excluded_pre_download": 8,
+    "unique_raw_series": 207628,
+    "unique_replicate_diff_series": 380355,
+    "total_unique_series_including_diffs": 587983,
+    "total_stage1_candidates": 32987,
+    "total_stage2_hit_records": 33,
+    "unique_records_with_stage2_hits": 6,
+    "false_positive_stage2_hits": 0,
+    "verified_net_new_undisclosed_count": 3,
+    "excluded_controls_count": 3,
+    "prevalence_estimates": {
+      "overall_unique_corpus": {
+        "verified_undisclosed": 3,
+        "denominator": 5850,
+        "point_pct": 0.0513,
+        "clopper_pearson_95_two_sided_pct": [0.0106, 0.1498],
+        "clopper_pearson_95_one_sided_upper_pct": 0.1325
+      },
+      "pmc_post_cutoff_total": {
+        "verified_undisclosed": 3,
+        "denominator": 4695,
+        "point_pct": 0.0639,
+        "clopper_pearson_95_two_sided_pct": [0.0132, 0.1866],
+        "clopper_pearson_95_one_sided_upper_pct": 0.1651
+      },
+      "pmc_recent_1380_1386": {
+        "verified_undisclosed": 1,
+        "denominator": 3118,
+        "point_pct": 0.0321,
+        "clopper_pearson_95_two_sided_pct": [0.0008, 0.1786],
+        "clopper_pearson_95_one_sided_upper_pct": 0.1521
+      },
+      "pmc_tail_1377_1379": {
+        "verified_undisclosed": 2,
+        "denominator": 1577,
+        "point_pct": 0.1268,
+        "clopper_pearson_95_two_sided_pct": [0.0154, 0.4574],
+        "clopper_pearson_95_one_sided_upper_pct": 0.3987
+      },
+      "plos_recent": {
+        "verified_undisclosed": 0,
+        "denominator": 457,
+        "point_pct": 0.0,
+        "clopper_pearson_95_two_sided_pct": [0.0, 0.8039],
+        "clopper_pearson_95_one_sided_upper_pct": 0.6534
+      },
+      "zenodo": {
+        "verified_undisclosed": 0,
+        "denominator": 400,
+        "point_pct": 0.0,
+        "clopper_pearson_95_two_sided_pct": [0.0, 0.918],
+        "clopper_pearson_95_one_sided_upper_pct": 0.7461,
+        "notes": "1 mathematical hit (10.5281/zenodo.18442132) ruled excluded_synthetic_engineering_test_system under Criterion 5."
+      },
+      "dataverse": {
+        "verified_undisclosed": 0,
+        "denominator": 187,
+        "point_pct": 0.0,
+        "clopper_pearson_95_two_sided_pct": [0.0, 1.9533],
+        "clopper_pearson_95_one_sided_upper_pct": 1.5892
+      },
+      "figshare": {
+        "verified_undisclosed": 0,
+        "denominator": 111,
+        "point_pct": 0.0,
+        "clopper_pearson_95_two_sided_pct": [0.0, 3.2687],
+        "clopper_pearson_95_one_sided_upper_pct": 2.6628,
+        "notes": "1 mathematical replicate_diff hit (10.6084/m9.figshare.35263297.v1) ruled excluded_disclosed_simulation."
+      }
+    }
+  },
+  "verified_findings": [
+    {
+      "slug": "10_1038_s42003_026_10749_0",
+      "audit_verdict": "verified_net_new_undisclosed",
+      "triage_verdict_before_audit": "candidate_net_new_undisclosed",
+      "doi": "10.1038/s42003-026-10749-0",
+      "pmcid": "PMC13788032",
+      "journal": "Communications Biology",
+      "published_date": "2026-08-15",
+      "pmc_deposited_date": "2026-11-20",
+      "citation_count_crossref": 0,
+      "title": "Tp53/HIF1α co-synergistically promotes CRMP4 expression via promoter-proximal interactions in colorectal cancer",
+      "source_axis": "pmc_tail",
+      "source_data_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13788032.1/42003_2026_10749_MOESM3_ESM.xlsx",
+      "source_file_sha256_prefix": "dbb279643963533e",
+      "recipe_path": "recipes/10_1038_s42003_026_10749_0.py",
+      "recipe_fresh_run": "PASS",
+      "blacklight_overlap": false,
+      "retraction_or_correction_notice": false,
+      "primary_sources_audited": [
+        "Crossref metadata API (10.1038/s42003-026-10749-0)",
+        "PMC full-text JATS XML (PMC13788032.1.xml, 83,016 plain-text chars)",
+        "Supplementary Data 1 workbook (42003_2026_10749_MOESM3_ESM.xlsx)",
+        "Supplementary Information PDF (42003_2026_10749_MOESM1_ESM.pdf, Supp. Fig. 7 caption)",
+        "Description of Additional Supplementary Files PDF (42003_2026_10749_MOESM2_ESM.pdf)"
+      ],
+      "disclosure_audit": "Zero disclosure of synthetic, simulated, or pseudorandom number generator data in full text, Methods (upsFISH, CRC sample collection, IHC, Statistics and reproducibility), Figure 5 caption, Supplementary Figure 7 caption, or Supplementary Data 1 description. Values are presented as single-cell QuPath immunohistochemistry integrated optical density measurements from 100 colorectal cancer patient specimens.",
+      "primary_generator": "numpy_mt19937_randn",
+      "seeds_verified": [42, 123, 21, 7],
+      "transforms_triggered": ["raw", "curve_noise"],
+      "exact_reproduced_cells_total": 1820,
+      "headline_series": {
+        "sheet": "s7d",
+        "column": "Integrated_Optical_Density_of_CRMP4",
+        "n_points": 220,
+        "seed": 42,
+        "offset": 220,
+        "exact_formula": "np.clip(10.0 * np.random.RandomState(42).randn(440)[220:440] + 50.0, 20.0, 80.0)",
+        "exact_match_count": 220,
+        "max_abs_err": 9.592e-14,
+        "log10_p_adj_scanner": -2808.6076
+      },
+      "all_verified_exact_sheets": [
+        {
+          "sheet": "s7d",
+          "columns": ["Integrated_Optical_Density_of_HIF1a", "Integrated_Optical_Density_of_CRMP4"],
+          "seed": 42,
+          "offsets": ["0:220", "220:440"],
+          "exact_formula": "clip(12*z+50, 20, 80) and clip(10*z+50, 20, 80)",
+          "exact_matches": "440/440 (max_err=9.592e-14)"
+        },
+        {
+          "sheet": "5d",
+          "columns": ["Negative PBR1/4", "Positive PBR1/4", "Negative PBR2/4", "Positive PBR2/4", "Negative PBR3/4", "Positive PBR3/4", "Negative PBR2/3", "Positive PBR2/3"],
+          "seed": 123,
+          "offsets": ["0:100", "100:200", "200:300", "300:400", "400:500", "500:600", "600:700", "700:800"],
+          "exact_formula": "round(2500*z + 8000, 1) for Negative; round(2500*z + 14000, 1) for Positive",
+          "exact_matches": "800/800 (max_err=0.0)"
+        },
+        {
+          "sheet": "5e",
+          "columns": ["Integrated_Optical_Density_of_HIF1a"],
+          "seed": 42,
+          "offsets": ["0:180"],
+          "exact_formula": "round(clip(4*z + 10, 0.5, inf), 2)",
+          "exact_matches": "180/180 (max_err=0.0); paired CRMP4 correlates r=0.871 with z42[180:360]"
+        },
+        {
+          "sheet": "5f",
+          "columns": ["Integrated_Optical_Density_of_HIF1a"],
+          "seed": 21,
+          "offsets": ["0:220"],
+          "exact_formula": "round(clip(12*z + 50, 20, 80), 2)",
+          "exact_matches": "220/220 (max_err=0.0); paired CRMP4 correlates r=0.846 with z21[220:440]"
+        },
+        {
+          "sheet": "s7e",
+          "columns": ["Integrated_Optical_Density_of_HIF1a", "Integrated_Optical_Density_of_CRMP4"],
+          "seed": 7,
+          "offsets": ["0:180", "180:360"],
+          "exact_formula": "HIF1a=round(4*z + 10, 2); CRMP4 curve_noise diff2 r=0.9982 (log10_p_adj=-97.4)",
+          "exact_matches": "180/180 raw exact (max_err=0.0) + 180-pt curve_noise hit"
+        }
+      ]
+    },
+    {
+      "slug": "10_7717_peerj_22060",
+      "audit_verdict": "verified_net_new_undisclosed",
+      "triage_verdict_before_audit": "candidate_net_new_undisclosed",
+      "doi": "10.7717/peerj.22060",
+      "pmcid": "PMC13863887",
+      "journal": "PeerJ",
+      "published_date": "2026-12-10",
+      "pmc_deposited_date": "2026-12-10",
+      "citation_count_crossref": 0,
+      "title": "Correlates of children’s objectively measured physical activity within the family context: the role of parental behaviours",
+      "source_axis": "pmc_recent",
+      "source_data_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13863887.1/peerj-14-22060-s001.xlsx",
+      "source_file_sha256_prefix": "6de3441a91a0d892",
+      "recipe_path": "recipes/10_7717_peerj_22060.py",
+      "recipe_fresh_run": "PASS",
+      "blacklight_overlap": false,
+      "retraction_or_correction_notice": false,
+      "primary_sources_audited": [
+        "Crossref metadata API (10.7717/peerj.22060)",
+        "PMC full-text JATS XML (PMC13863887.1.xml, 65,642 plain-text chars)",
+        "Supplemental Information 1 workbook (peerj-14-22060-s001.xlsx)",
+        "Supplemental Information 2 codebook (peerj-14-22060-s002.xlsx)",
+        "Linked OSF repository metadata (https://osf.io/px7f4)",
+        "Linked Zenodo archive (10.5281/zenodo.24141083, data_analysis_updated.R)"
+      ],
+      "disclosure_audit": "Zero disclosure of synthetic, simulated, or pseudorandom number generator data in full text, Materials & Methods, Supplemental Information 1/2, OSF project description, or Zenodo R analysis code (which sets R seed 123 only for cross-validation folds). Values are presented as raw ActiGraph GT3X+ accelerometer measurements and questionnaire responses from 203 human child-parent dyads in Shanghai under Shanghai University of Sport Ethics Approval No. 102772025RT044.",
+      "primary_generator": "numpy_mt19937_randn",
+      "seeds_verified": [500, 540],
+      "transforms_triggered": ["raw", "curve_noise"],
+      "blind_spot_extensions_validated": ["tier_gpu_wide (seed=540)", "curve_noise high-pass diff2 (covariate-shifted columns)", "post-Blacklight Dec 10 2026 deposit"],
+      "exact_reproduced_cells_total": 607,
+      "headline_series": {
+        "sheet": "Sheet1",
+        "column": "Child.LPA.Total",
+        "n_points": 203,
+        "seed": 500,
+        "offset": 2030,
+        "exact_formula": "25.0 * np.random.RandomState(500).randn(2233)[2030:2233] + 120.0",
+        "exact_match_count": 203,
+        "max_abs_err": 5.4e-13,
+        "log10_p_adj_scanner": -2802.9776
+      },
+      "all_verified_exact_columns": [
+        {
+          "column": "Child.LPA.Total",
+          "seed": 500,
+          "offset": "2030:2233",
+          "exact_formula": "25.0 * z500[2030:2233] + 120.0",
+          "exact_matches": "203/203 (max_err=5.400e-13)"
+        },
+        {
+          "column": "Sleep",
+          "seed": 500,
+          "offset": "3248:3451",
+          "exact_formula": "np.clip(0.8 * z500[3248:3451] + 7.2, 5.0, 12.0)",
+          "exact_matches": "203/203 (max_err=5.329e-15; 1 value clipped at floor 5.0)"
+        },
+        {
+          "column": "Commute_Time_Minutes",
+          "seed": 540,
+          "offset": "1257:1458 (rows 2:203)",
+          "exact_formula": "np.floor(np.clip(30.0 * z540[1257:1458] + 60.0, 10.0, 180.0))",
+          "exact_matches": "201/201 exact integer truncation (max_err=0.0; caught by tier_gpu_wide)"
+        },
+        {
+          "column": "Parent.MVPA.weekday",
+          "seed": 500,
+          "offset": "0:203",
+          "exact_formula": "20.0 * z500[0:203] + 60.0 + piecewise_covariate_shift (curve_noise diff2 r=0.99999993, log10_p_adj=-339.2)",
+          "exact_matches": "203-pt curve_noise hit"
+        },
+        {
+          "column": "Parent.MVPA.weekend",
+          "seed": 500,
+          "offset": "203:406",
+          "exact_formula": "20.0 * z500[203:406] + 45.0 + piecewise_covariate_shift (curve_noise diff2 r=0.99952, log10_p_adj=-142.5)",
+          "exact_matches": "203-pt curve_noise hit"
+        }
+      ]
+    },
+    {
+      "slug": "10_1038_s42003_026_10420_8",
+      "audit_verdict": "verified_net_new_undisclosed",
+      "triage_verdict_before_audit": "needs_disclosure_context_review",
+      "doi": "10.1038/s42003-026-10420-8",
+      "pmcid": "PMC13796929",
+      "journal": "Communications Biology",
+      "published_date": "2026-06-08",
+      "pmc_deposited_date": "2026-11-25",
+      "citation_count_crossref": 9,
+      "title": "Large language model consensus substantially improves the cell type annotation accuracy for scRNA-seq data",
+      "source_axis": "pmc_tail",
+      "source_data_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13796929.1/42003_2026_10420_MOESM4_ESM.xlsx",
+      "source_file_sha256_prefix": "f97526a4b614ae4b",
+      "recipe_path": "recipes/10_1038_s42003_026_10420_8.py",
+      "recipe_fresh_run": "PASS",
+      "blacklight_overlap": false,
+      "retraction_or_correction_notice": false,
+      "primary_sources_audited": [
+        "Crossref metadata API (10.1038/s42003-026-10420-8)",
+        "PMC full-text JATS XML (PMC13796929.1.xml, 96,981 plain-text chars)",
+        "Supplementary Data 1 workbook (42003_2026_10420_MOESM4_ESM.xlsx)",
+        "Transparent Peer Review PDF (42003_2026_10420_MOESM1_ESM.pdf, 80,454 chars)",
+        "Supplementary Information PDF (42003_2026_10420_MOESM2_ESM.pdf, 32,021 chars)",
+        "Description of Additional Supplementary Files PDF (42003_2026_10420_MOESM3_ESM.pdf)",
+        "Linked GitHub repository (cafferychen777/mLLMCelltype_Reproducibility, file tree + README.md)"
+      ],
+      "disclosure_audit": "Upgraded from needs_disclosure_context_review after full primary-source verification. The two occurrences of 'simulating' in Methods refer strictly to Figure 5 marker-gene perturbation tests (random gene injection and random marker gene loss), not Figure 2a. Figure 2a caption, Results text, MOESM3 ('Numerical source data underlying all main-text figures'), and Transparent Peer Review Response to Reviewers (COMMSBIO-25-7804-T) explicitly describe Figure 2a as 100 independent LLM evaluation runs per ensemble size on the Tabula Sapiens dataset, with zero disclosure of Gaussian pseudorandom number generator synthesis in the paper, supplements, peer review file, or GitHub README. Notably, the workbook Table of Contents tags only 'Figure 4a Data' with '- ACTUAL DATA' while leaving 'Figure 2a Data' untagged and undisclosed.",
+      "primary_generator": "numpy_mt19937_randn",
+      "seeds_verified": [42],
+      "transforms_triggered": ["raw (subsegment [500:600] auto-windowing)"],
+      "blind_spot_extensions_validated": ["partial-column sub-window expansion ([500:600] inside 600-row stacked table)", "boundary clipping detection"],
+      "exact_reproduced_cells_total": 600,
+      "headline_series": {
+        "sheet": "Figure 2a Data",
+        "column": "Accuracy (Number_of_LLMs=6, rows 504:603)",
+        "n_points": 100,
+        "seed": 42,
+        "offset": 500,
+        "exact_formula": "np.round(0.758 + (0.03 / 1.35) * np.random.RandomState(42).randn(600)[500:600], 4)",
+        "exact_match_count": 100,
+        "max_abs_err": 0.0,
+        "log10_p_adj_scanner": -261.5126
+      },
+      "all_verified_exact_groups": [
+        {"group": "Number_of_LLMs=1", "offset": "0:100", "formula": "round(clip(0.593 + (0.17/1.35)*z42[0:100], 0.45, 0.72), 4)", "exact_matches": "100/100 (max_diff=0.0)"},
+        {"group": "Number_of_LLMs=2", "offset": "100:200", "formula": "round(clip(0.632 + (0.14/1.35)*z42[100:200], 0.51, 0.75), 4)", "exact_matches": "100/100 (max_diff=0.0)"},
+        {"group": "Number_of_LLMs=3", "offset": "200:300", "formula": "round(clip(0.692 + (0.10/1.35)*z42[200:300], 0.59, 0.79), 4)", "exact_matches": "100/100 (max_diff=0.0)"},
+        {"group": "Number_of_LLMs=4", "offset": "300:400", "formula": "round(clip(0.714 + (0.07/1.35)*z42[300:400], 0.63, 0.80), 4)", "exact_matches": "100/100 (max_diff=0.0)"},
+        {"group": "Number_of_LLMs=5", "offset": "400:500", "formula": "round(clip(0.735 + (0.05/1.35)*z42[400:500], 0.66, 0.81), 4)", "exact_matches": "100/100 (max_diff=0.0)"},
+        {"group": "Number_of_LLMs=6", "offset": "500:600", "formula": "round(clip(0.758 + (0.03/1.35)*z42[500:600], 0.70, 0.82), 4)", "exact_matches": "100/100 (max_diff=0.0)"}
+      ]
+    }
+  ],
+  "excluded_controls": [
+    {
+      "slug": "10_5281_zenodo_18442132",
+      "audit_verdict": "excluded_synthetic_engineering_test_system",
+      "triage_verdict_before_audit": "needs_manual_fulltext_review",
+      "doi": "10.5281/zenodo.18442132",
+      "zenodo_id": "18442132",
+      "published_date": "2026-01-31",
+      "title": "PTC Network Dataset",
+      "creator": "Shichuang, Li (Xi'an Jiaotong University)",
+      "source_axis": "zenodo",
+      "source_data_url": "https://zenodo.org/api/records/18442132/files/PTC_Network_Dataset.xlsx/content",
+      "source_file_sha256_prefix": "887b71944e9e0438",
+      "blacklight_overlap": false,
+      "mathematical_match": "Verified 176/176 exact to np.round(3.0 * np.random.RandomState(2024).rand(176) + 1.0, 2) (also identical to MATLAB rng(2024) rand) on sheet trans_69 column Length(km), log10_p_adj=-413.0.",
+      "exclusion_rationale": "Excluded conservatively under program.md Section 2 Criterion 5 (Zero False Accusations). Workbook contains coupled IEEE 33-bus and 69-bus Power-Transportation-Communication (PTC) disaster-restoration test-feeder parameters (Mobile Energy Storage, road lengths, flood water depths) associated with power-systems optimization simulation research (Shichuang Li et al., Xi'an Jiaotong University, APET 2025), and carries no linked published article claiming real-world empirical road-length field measurements."
+    },
+    {
+      "slug": "10_64898_2026_11_16_767162",
+      "audit_verdict": "excluded_disclosed_simulation",
+      "triage_verdict_before_audit": "excluded_disclosed_simulation",
+      "doi": "10.64898/2026.11.16.767162",
+      "pmcid": "PMC13803502",
+      "title": "MetaboRx: R Shiny application for quality assessment and preprocessing of mass spectrometry-based metabolomics data",
+      "source_axis": "pmc_recent",
+      "blacklight_overlap": false,
+      "mathematical_match": "Verified live wild positive control for R set.seed(42) runif (65/65 exact to 4.88e-15, log10_p_adj=-867.1 on sheet 'affected metabolites' column 'magnitude').",
+      "exclusion_rationale": "Explicitly disclosed in Abstract, Figure 5b caption, and Supplementary Information S2 as simulated signal drift in a perturbed example dataset."
+    },
+    {
+      "slug": "10_6084_m9_figshare_35263297_v1",
+      "audit_verdict": "excluded_disclosed_simulation",
+      "triage_verdict_before_audit": "excluded_disclosed_simulation",
+      "doi": "10.6084/m9.figshare.35263297.v1",
+      "figshare_id": "35263297",
+      "title": "1)Raw data on depth distribution of Synodontis spp. in Lake Tanganyika obtained by baited minnow trap sampling (Fig.3). 2)Python code for the plotting of the Fig. 3.",
+      "source_axis": "figshare",
+      "blacklight_overlap": false,
+      "mathematical_match": "Verified live wild positive control for replicate_diff transform: mean_depth - mean_depth_jitter = -1.0 * np.random.RandomState(42).rand(84) + 0.5 (84/84 exact to 5.05e-15, log10_p_adj=-1157.6).",
+      "exclusion_rationale": "Explicitly disclosed via column name 'mean_depth_jitter' and accompanied by Python plotting code in the same Figshare deposit."
+    }
+  ]
+}
