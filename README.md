@@ -41,6 +41,14 @@ Across `32,987` Stage-1 GPU candidates, `33` Stage-2 hit records across `6` uniq
 
 ---
 
+## Version 2 screening pipelines
+
+**Track A** extracts coordinates from [vector PDF figures](src/pdf_vector_extractor.py) and accounts for rounding when the [deep-offset scanner](src/deep_offset_gpu.py) searches pseudorandom streams. The campaign option `--deep-offset` defaults to 2,097,152 draws per stream (L = 2²¹). The local CPU audit used 16,384 draws per stream and recorded zero false-positive promotions across 825 untouched vector PDFs. Of these, 821 reached the fast Fourier transform search. CUDA parity remains unverified while live GPU sweeps are in progress.
+
+**Track B** links [ClinicalTrials.gov v2 records to open-access articles from Europe PMC](clinical_trials/harvest.py). [Stage 1](clinical_trials/dossier_builder.py) compares registered outcomes with published claims and flags possible outcome switches for human review. All 161 Stage 1 tests passed locally.
+
+---
+
 ## Quick Start (1-Command Verification & Reproduction)
 
 ```bash

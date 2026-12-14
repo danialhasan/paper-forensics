@@ -687,6 +687,11 @@ def _record_from_manifest_obj(obj: dict[str, Any], idx: int) -> SeriesRecord | N
         "row_end": obj.get("row_end"),
         "orientation": obj.get("orientation") or "col",
     }
+    if obj.get("geometry_kind") in ("polyline", "scatter", "glyph"):
+        meta.update(obj.get("metadata") or {})
+        for key in ("geometry_kind", "source_pdf_page", "drawing_id", "quantization_step_pt"):
+            if key in obj:
+                meta[key] = obj[key]
     return SeriesRecord(
         series_id=sid,
         values=arr,

@@ -39,7 +39,7 @@ LEDGER_PATH = RESULTS_DIR / "experiment_ledger.json"
 DEFAULT_CFG = str(Path(tempfile.gettempdir()) / "colab-prng.json")
 DEFAULT_SESSION = "prng-forensics-gpu"
 DEFAULT_GPUS = ("G4", "H100", "A100", "L4")
-HARD_GLOBAL_CU_CAP = 240.0
+HARD_GLOBAL_CU_CAP = float(os.environ.get("PRNG_GLOBAL_CU_CAP", "240.0"))
 BASELINE_BALANCE_CU = 2401.25
 
 REMOTE_ROOT = "/content/prng-forensics"
@@ -516,7 +516,7 @@ def ensure_deps() -> dict[str, object]:
         ("pandas", "pandas"),
         ("xlrd", "xlrd"),
         ("pypdf", "pypdf"),
-        ("fitz", "pymupdf"),
+        ("pymupdf", "pymupdf>=1.24.3"),
         ("numba", "numba"),
     ]:
         try:
@@ -734,6 +734,7 @@ def main() -> int:
     parser.add_argument("--keep-corpus", action="store_true")
     parser.add_argument("--harvester-extra", default="")
     parser.add_argument("--scanner-extra", default="")
+    parser.add_argument("--deep-offset", action="store_true")
     args = parser.parse_args()
 
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -751,7 +752,7 @@ def main() -> int:
     sources = [s for s, _ in source_specs]
     blindspots = ROOT / "blindspots.json"
     harvester = ROOT / "src" / "harvester.py"
-    scanner = ROOT / "src" / "scanner_gpu.py"
+    scanner = ROOT / "src" / ("deep_offset_gpu.py" if args.deep_offset else "scanner_gpu.py")
     cold_audit = ROOT / "src" / "cold_audit.py"
 
     env_info = ensure_deps()
@@ -1030,7 +1031,7 @@ def main() -> int:
             write_json(CHECKPOINT_FILE, status)
             s_rc = run_step(s_cmd, lbl, timeout_s=5400)
             if s_rc != 0:
-                raise RuntimeError(f"scanner_gpu.py failed on {lbl} with rc={s_rc}")
+                raise RuntimeError(f"{scanner.name} failed on {lbl} with rc={s_rc}")
 
             if c_hits.exists():
                 with c_hits.open("r", encoding="utf-8") as fin, RAW_HITS_FILE.open("a", encoding="utf-8") as fout, src_hits.open("a", encoding="utf-8") as fsrc:
@@ -1264,6 +1265,7 @@ def run_campaign(
     acquire_rounds: int = 6,
     harvester_extra: str = "",
     scanner_extra: str = "",
+    deep_offset: bool = False,
 ) -> dict[str, Any]:
     """Provision Colab GPU, run detached harvest+scan, poll cleanly, salvage receipts, tear down."""
     ledger = load_ledger()
@@ -1345,6 +1347,8 @@ def run_campaign(
         ]
         if run_cold_audit:
             driver_args.append("--run-cold-audit")
+        if deep_offset:
+            driver_args.append("--deep-offset")
         if harvester_extra:
             driver_args += ["--harvester-extra", harvester_extra]
         if scanner_extra:
@@ -1916,11 +1920,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Comma-separated source axes (Dryad replaced by Harvard Dataverse per KS-03)",
     )
     run_p.add_argument("--limit-per-source", type=int, default=300)
-    run_p.add_argument("--seed-tier", default="tier_gpu_wide")
+    run_p.add_argument("--deep-offset", action="store_true",
+                       help="Use the deep FFT scanner with high_yield seeds and 2^21 draws by default")
+    run_p.add_argument("--seed-tier")
     run_p.add_argument("--engines", default="core", help="Scanner engine preset (core|extended|all)")
-    run_p.add_argument("--stream-length", type=int, default=4096)
+    run_p.add_argument("--stream-length", type=int)
     run_p.add_argument("--gpus", default="G4,H100,A100,L4", help="Comma-separated GPU fallback priority")
-    run_p.add_argument("--cu-cap", "--max-cu", dest="cu_cap", type=float, default=10.0, help="Stage CU cap (always clamped to global 240 CU)")
+    run_p.add_argument("--cu-cap", "--max-cu", dest="cu_cap", type=float, default=10.0, help="Stage CU cap (always clamped to the global cap, default 240 CU)")
     run_p.add_argument("--max-wall-s", type=int, default=3600)
     run_p.add_argument("--poll-interval-s", type=int, default=35)
     run_p.add_argument("--deadlock-timeout-s", type=int, default=900)
@@ -1970,9 +1976,10 @@ def main(argv: list[str] | None = None) -> int:
             stage_name=args.stage,
             sources=args.sources,
             limit_per_source=args.limit_per_source,
-            seed_tier=args.seed_tier,
+            deep_offset=args.deep_offset,
+            seed_tier=args.seed_tier or ("high_yield" if args.deep_offset else "tier_gpu_wide"),
             engines=args.engines,
-            stream_length=args.stream_length,
+            stream_length=args.stream_length if args.stream_length is not None else (2**21 if args.deep_offset else 4096),
             gpus=gpus,
             cu_cap=args.cu_cap,
             max_wall_s=args.max_wall_s,
