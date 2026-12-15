@@ -10,6 +10,7 @@ import matplotlib as mpl
 import numpy as np
 import pymupdf
 import pytest
+import torch
 from matplotlib.figure import Figure
 from scipy.special import betainc
 
@@ -266,6 +267,40 @@ def _record(y, kind="scatter", **meta):
         "geometry_kind": kind, "order": "draw", "quantization_step_pt": 0., **meta})
 
 
+def test_full_depth_quartet_and_masked_diff2_candidate_flood():
+    from src.deep_offset_gpu import _probes, _stage1_threshold
+
+    engine = "numpy_mt19937_rand"
+    rng = np.random.default_rng(2026)
+    coarse = _record(rng.normal(0, 45, 27), quantization_step_pt=16.48)
+    # Thousands of accidental quartet matches, including radii below the cap.
+    fine = _record(rng.normal(size=96), quantization_step_pt=.005)
+    gaps = np.flatnonzero(np.arange(40) % 8 >= 5).tolist()
+    curve = _record(rng.normal(size=40), "polyline", missing_indices=gaps)
+    diff, = (p for p in _probes(2, curve, DEFAULT_LENGTH) if p.mode == "diff2")
+    assert diff.mask.sum() == 15
+    assert diff.threshold == _stage1_threshold(15) > .90
+    long_curve = _record(rng.normal(size=96), "polyline")
+    assert next(p.threshold for p in _probes(3, long_curve, DEFAULT_LENGTH)
+                if p.mode == "diff2") == .90
+
+    # Exactly 75% recall with only one intact quartet and no intact fifth
+    # point. The quartet is at the very end of the stream, in reverse sign.
+    z = generators.generate_stream(engine, 0, DEFAULT_LENGTH)[-120:]
+    y = 10. - 2 * z
+    bad = np.r_[np.arange(3, 115, 4), 114, 115]
+    y[bad] = 50.
+    scanner = DeepOffsetScanner(engines=[engine], seeds=[0], device="cpu")
+    hits, info = scanner.scan_series([coarse, fine, curve, long_curve, _record(y)])
+    assert info["stream_length"] == 2**21
+    assert 0 in info["incomplete_candidate_search"] and 4 not in info["incomplete_candidate_search"]
+    assert info["stage1_candidates"] < 20
+    assert info["statistically_supported"] == info["verified_hits"] == 0
+    hit, = hits
+    assert (hit["offset"], hit["n_points"]) == (DEFAULT_LENGTH - 120, 90)
+    assert hit["unmatched_observations"] == sorted(bad.tolist())
+
+
 def test_sorted_views_never_borrow_a_pearson_null():
     z = np.random.RandomState(42).randn(512)
     y = np.sort(np.random.RandomState(1).randn(512))
@@ -387,7 +422,8 @@ def test_ordered_quartets_recover_exact_118_of_150(scale):
     assert not h["verified_match"] and h["p_adj"] is None
 
 
-def test_quantized_partial_alignment_resolves_competing_draws():
+@pytest.mark.parametrize("length", [512, 2**21])
+def test_quantized_partial_alignment_resolves_competing_draws(length):
     z = np.random.RandomState(42).randn(512)[212:362]
     batch = []
     for j in range(10):
@@ -396,8 +432,39 @@ def test_quantized_partial_alignment_resolves_competing_draws():
         y = .035 * np.rint((100 + 2 * z[keep]) / .035)
         batch.append(_record(y, quantization_step_pt=.035,
                              quantization={"rule": "nearest", "phase_pt": 0.}))
-    hits, info = _small_scanner().scan_series(batch)
-    assert len(hits) == 10
-    assert all(h["n_points"] == 118 and h["offset"] == 212 and
-               h["max_abs_err"] <= .0175 + 1e-12 for h in hits)
+        batch[-1].series_id = str(j)
+    scanner = DeepOffsetScanner(engines=NUMPY, seeds=[42], stream_length=length, device="cpu")
+    hits, info = scanner.scan_series(batch)
+    assert sorted(h["series_id"] for h in hits) == [str(j) for j in range(10)]
+    for h in hits:
+        assert (h["offset"], h["n_points"], h["candidate_span"]) == (212, 118, 150)
+        assert h["max_abs_err"] <= .0175 + 1e-12
+        # Adjacent draws can round to the same ordinate. Replay every
+        # recovered draw with the planted scale, intercept and quantum.
+        replay = .035 * np.rint((100 + 2 * z[h["draw_indices"]]) / .035)
+        np.testing.assert_array_equal(replay, batch[int(h["series_id"])].values)
     assert info["incomplete_candidate_search"]  # Coarse quartets hit the retrieval bound.
+
+
+def test_quantized_masked_diff2_reaches_interval_verification():
+    from src.deep_offset_gpu import _probes, _screen, _stage1_threshold, _verify
+
+    length, offset = DEFAULT_LENGTH, 115821
+    stream = generators.generate_stream(NUMPY, 42, length)
+    z = stream[offset:offset + 40]
+    step = .5
+    y = step * np.rint((10 + z + .3 * np.arange(40)) / step)
+    gaps = np.flatnonzero(np.arange(40) % 8 >= 5)
+    y[gaps] = 0.
+    rec = _record(y, "polyline", missing_indices=gaps.tolist(), quantization_step_pt=step)
+    probe, = (p for p in _probes(0, rec, length) if p.mode == "diff2")
+    assert probe.mask.sum() == 15
+    r = np.corrcoef(probe.values[probe.mask], np.diff(z, 2)[probe.mask])[0, 1]
+    assert r == pytest.approx(.95736, abs=5e-6)
+    assert .95 < probe.threshold <= r < _stage1_threshold(15)
+
+    proposals = _screen(stream[None, :], {len(probe.values): [probe]}, True, torch.device("cpu"), 1)
+    assert [k for _, _, k in proposals] == [offset]
+    hit = _verify(rec, probe, NUMPY, 42, stream, offset, 1)
+    assert (hit["transform"], hit["offset"], hit["n_points"]) == ("diff2", offset, 25)
+    assert hit["interval_certificate"]["max_interval_violation"] == 0.

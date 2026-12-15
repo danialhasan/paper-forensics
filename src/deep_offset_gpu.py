@@ -41,6 +41,11 @@ DEFAULT_LENGTH = 2**21
 MARKERS = ("scatter", "glyph")
 STAGE1_P = 1e-9
 STAGE1_R_CAP = .995
+DIFF2_FLOOR = .90
+DIFF2_MAX_NOISE_FRACTION = .05
+ANCHOR_RADIUS = .01
+ANCHOR_FALLBACK_BUDGET = 12
+ANCHOR_BINS = 8192
 
 
 @lru_cache(maxsize=1024)
@@ -89,6 +94,12 @@ def _sorted(rec):
             or "sort" in str(rec.transform_hint).lower())
 
 
+def _quantization_step(rec):
+    if rec.metadata.get("geometry_kind"):
+        return float(rec.metadata.get("quantization_step_pt", 0.))
+    return 10. ** -min(rec.decimals, 15)
+
+
 def _probes(i: int, rec: v1.SeriesRecord, length: int) -> Iterator[_Probe]:
     y, meta = rec.values, rec.metadata
     n = len(y)
@@ -108,15 +119,25 @@ def _probes(i: int, rec: v1.SeriesRecord, length: int) -> Iterator[_Probe]:
     if n >= 40 and not marker and not meta.get("baseline"):
         valid = mask[:-2] & mask[1:-1] & mask[2:]
         d = np.diff(np.where(mask, y, 0.), 2)
-        if not v1.is_degenerate(d[valid], min_len=12):
-            yield _Probe(i, d, "diff2", .90, mask=None if valid.all() else valid)
+        observed = d[valid]
+        if not v1.is_degenerate(observed, min_len=12):
+            threshold = _stage1_threshold(len(observed))
+            if threshold > DIFF2_FLOOR:
+                # Independent rounding errors have variance q²/12. The
+                # [1, -2, 1] filter multiplies it by six. Attenuate r by
+                # sqrt(signal variance / observed variance), limiting the
+                # allowance because overlapping triples share errors.
+                noise = _quantization_step(rec)**2 / 2
+                fraction = min(DIFF2_MAX_NOISE_FRACTION, noise / np.var(observed))
+                threshold *= math.sqrt(1 - fraction)
+            threshold = max(DIFF2_FLOOR, threshold)
+            yield _Probe(i, d, "diff2", threshold, mask=None if valid.all() else valid)
 
 
 def _cells(rec, obs):
     meta = rec.metadata
     model = meta.get("quantization", {})
-    step = meta.get("quantization_step_pt", 0.) if meta.get("geometry_kind") else (
-        10. ** -min(rec.decimals, 15))
+    step = _quantization_step(rec)
 
     def error(name):
         bound = np.asarray(model.get(name, 0.), dtype=float)
@@ -182,11 +203,22 @@ def _ordered_edges(y, predicted, radius):
     return np.asarray(path[::-1]).T
 
 
+def _quartet_fit(z, v):
+    """Use the same FP64 slopes and intercepts for batched retrieval and alignment."""
+    zm, vm = z.mean(axis=1), v.mean(axis=1)
+    z = z - zm[:, None]
+    v = v - vm[:, None]
+    zz = np.einsum("ij,ij->i", z, z)
+    zv = np.einsum("ij,ij->i", z, v)
+    a = np.divide(zv, zz, out=np.zeros_like(zv), where=zz > 1e-30)
+    return a, vm - a * zm
+
+
 def _align(y, stream, offset, start, tol):
     """Extend an intact quartet within the predeclared 75% recall family."""
     n = len(y)
     anchor = stream[offset:offset + 4]
-    a, b, *_ = v1._ols_fit_fp64(anchor, y[start:start + 4])
+    (a,), (b,) = _quartet_fit(anchor[None, :], y[None, start:start + 4])
     slack = maximum_span(n) - minimum_matches(n)
     lo = max(0, offset - start - slack)
     z = stream[lo:offset - start + n + slack]
@@ -216,30 +248,109 @@ def _signatures(values):
     return centered / np.maximum(norms[:, None], 1e-30), norms
 
 
+def _bin_masks(lo, hi):
+    """Bit i marks bins intersecting observation i's retrieval interval."""
+    changes = defaultdict(int)
+    for i, (left, right) in enumerate(zip(lo, hi)):
+        changes[left] ^= 1 << i
+        changes[right + 1] ^= 1 << i
+    masks = np.zeros(ANCHOR_BINS + 3, dtype=object)
+    prev = bits = 0
+    for pos in sorted(changes):
+        masks[prev:pos] = bits
+        bits ^= changes[pos]
+        prev = pos
+    return masks
+
+
+def _extend_quartets(stream, y, tol, starts, offsets):
+    """Upper-bound the initial ordered match count without requiring a fifth intact draw."""
+    n = len(y)
+    minimum = minimum_matches(n)
+    slack = maximum_span(n) - minimum
+    width = n + 2 * slack
+    # Mark every bin touched by an observation interval. Ignoring order and
+    # allowing observation reuse can only overcount distinct supported draws.
+    radius = 3 * tol + 128 * np.finfo(float).eps * max(1., abs(y).max())
+    scale = ANCHOR_BINS / (np.ptp(y) + 2 * radius)
+    origin = y.min() - radius
+
+    def bins(values):
+        return np.clip((values - origin) * scale + 1, 0, ANCHOR_BINS + 2).astype(np.int32)
+
+    left, right = bins(y - radius), bins(y + radius)
+    edges = np.zeros(ANCHOR_BINS + 4, dtype=int)
+    np.add.at(edges, left, 1)
+    np.add.at(edges, right + 1, -1)
+    supported = edges.cumsum() > 0
+    masks = None
+    samples = np.lib.stride_tricks.sliding_window_view(stream, 4)
+    targets = np.lib.stride_tricks.sliding_window_view(y, 4)
+    ordered = np.sort(y)
+    draws = np.arange(width)
+    for i in range(0, len(offsets), 1024):
+        off, start = offsets[i:i + 1024], starts[i:i + 1024]
+        a, b = _quartet_fit(samples[off], targets[start])
+        # Clipping stream indices repeats boundary draws, an upper bound.
+        indices = off[:, None] - start[:, None] - slack + draws
+        pred = a[:, None] * stream[indices.clip(0, len(stream) - 1)] + b[:, None]
+        lo = np.searchsorted(ordered, pred.min(axis=1) - radius)
+        hi = np.searchsorted(ordered, pred.max(axis=1) + radius, side="right")
+        valid = np.flatnonzero(hi - lo >= minimum)
+        if not len(valid):
+            continue
+        keys = bins(pred[valid])
+        count = np.count_nonzero(supported[keys], axis=1)
+        for k in np.flatnonzero(count >= minimum):
+            if masks is None:
+                masks = _bin_masks(left, right)
+            # Bit-parallel LCS over a superset of _ordered_edges' edges.
+            state = 0
+            for matches in masks[keys[k, supported[keys[k]]]]:
+                union = state | matches
+                state = union & ~(union - ((state << 1) | 1))
+            if state.bit_count() >= minimum:
+                j = valid[k]
+                yield int(start[j]), int(off[j])
+
+
 def _anchors(stream, markers, coverage):
     """Retrieve consecutive quartets in either orientation by spherical distance."""
     if not markers:
         return
     ref, _ = _signatures(stream)
-    tree = cKDTree(ref)
+    tree = cKDTree(ref, balanced_tree=False, compact_nodes=False)
     for probe, tol in markers:
         y = probe.values
         query, norms = _signatures(y)
-        # Normalization moves a vector by at most twice its relative error.
-        radii = 4 * tol / np.maximum(norms, 1e-30) + 1e-10
-        valid = np.flatnonzero(norms > 1e-12)
+        # Centering cannot increase the quartet's error norm (at most
+        # 2*tol). Bound the sine of the angle, then convert to chord length.
+        relative = tol / np.maximum(norms, 1e-30)
+        radii = 2 * np.sin(.5 * np.arcsin(np.minimum(2 * relative, 1.))) + 1e-10
+        usable = norms > 1e-12
+        wide = radii > ANCHOR_RADIUS
+        if np.any(wide & usable):
+            coverage.add(probe.index)
+            # For independent uniform errors in [-tol, tol], the two
+            # directions perpendicular to the mean and fitted scale have
+            # combined variance 2*tol²/3. Keep wide quartets whose typical
+            # angular error fits the cap. A spherical cap covers r²/4 per
+            # sign, so shrink the fallback radius as the stream grows.
+            if len(stream) * ANCHOR_RADIUS**2 / 2 > 1:
+                usable &= relative * math.sqrt(2 / 3) <= ANCHOR_RADIUS
+                radii[wide] = math.sqrt(2 * ANCHOR_FALLBACK_BUDGET / len(stream))
+        valid = np.flatnonzero(usable)
         if not len(valid):
             continue
         starts = np.tile(valid, 2)
         queries = np.vstack((query[valid], -query[valid]))
-        if np.any(radii[valid] > .01):
-            coverage.add(probe.index)
-        # Enumerate every neighbor within the declared retrieval radius.
-        # A low-resolution quartet can need a wider query. Report that limit.
-        matches = tree.query_ball_point(queries, np.minimum(.01, radii[starts]))
-        for row, positions in enumerate(matches):
-            for offset in positions:
-                yield _Probe(probe.index, y, "anchor", 0., int(starts[row])), offset
+        matches = tree.query_ball_point(queries, np.minimum(ANCHOR_RADIUS, radii[starts]))
+        counts = np.fromiter(map(len, matches), dtype=np.intp)
+        if not counts.any():
+            continue
+        offsets = np.fromiter((k for row in matches for k in row), dtype=np.intp)
+        for start, offset in _extend_quartets(stream, y, tol, np.repeat(starts, counts), offsets):
+            yield _Probe(probe.index, y, "anchor", 0., start), offset
 
 
 def _trim(y, z, tol):
@@ -512,13 +623,14 @@ class DeepOffsetScanner:
         chunk = min(32 if cuda else 8, len(self.seeds), max(1, pairs // 2))
         best = {}
         candidates = 0
-        gen_s = verify_s = 0.
+        gen_s = verify_s = anchor_s = 0.
 
         def priority(hit):
             return (hit["log10_p_adj"] if hit["log10_p_adj"] is not None else 0.,
                     -hit["n_points"], hit["baseline_degree"], hit["rms_err"])
 
         def proposals(bank):
+            nonlocal anchor_s
             for diff, group in buckets.items():
                 if group:
                     yield from _screen(bank, group, diff, self.fft_device,
@@ -527,13 +639,17 @@ class DeepOffsetScanner:
                 for rec in unordered:
                     discovery.extend(_sorted_discovery(rec, stream, engine, seeds[row]))
                 recovered = set()
+                resume = time.perf_counter()
                 for p, offset in _anchors(stream, markers, incomplete):
                     if p.index in recovered:
                         continue
+                    anchor_s += time.perf_counter() - resume
                     yield p, row, offset
+                    resume = time.perf_counter()
                     hit = best.get(p.index)
                     if hit and hit["n_points"] == len(p.values) and hit["engine"] == engine and hit["seed"] == seeds[row]:
                         recovered.add(p.index)
+                anchor_s += time.perf_counter() - resume
 
         for engine in self.engines if windows or unordered else ():
             for start in range(0, len(self.seeds), chunk):
@@ -572,7 +688,9 @@ class DeepOffsetScanner:
             effective_trials=trials, campaign_alpha=1e-12,
             thresholds=dict(stage1_p=STAGE1_P, stage1_r_cap=STAGE1_R_CAP,
                             raw="two_sided_student_t", baseline="two_sided_student_t",
-                            winsorized="two_sided_student_t", diff2=.90, fit=.95),
+                            winsorized="two_sided_student_t", diff2="quantization_adjusted_student_t",
+                            diff2_floor=DIFF2_FLOOR, diff2_max_noise_fraction=DIFF2_MAX_NOISE_FRACTION,
+                            fit=.95),
             inference="conditional_rank_only", independent_reproduction=False,
             stage1_candidates=candidates, verified_hits=sum(h["verified_match"] for h in hits),
             ledger=ledger, coordinate_compatible=len(hits), excluded_from_fft=excluded,
@@ -581,9 +699,12 @@ class DeepOffsetScanner:
             sorted_discovery_only=sum(_sorted(r) for r in records),
             unordered_offsets=[0], unordered_discoveries=discovery,
             partial_views=len(markers), incomplete_candidate_search=sorted(incomplete),
-            partial_search=dict(max_length=512, max_radius=.01,
+            partial_search=dict(max_length=512, max_radius=ANCHOR_RADIUS,
+                                oversized_quartets=("adaptive" if length * ANCHOR_RADIUS**2 / 2 > 1 else "cap"),
+                                fallback_budget=ANCHOR_FALLBACK_BUDGET,
                                 min_recall=.75, retrieval="consecutive_quartets"),
-            timing_s=dict(total=elapsed, generator_bank=gen_s, stage2_verify=verify_s),
+            timing_s=dict(total=elapsed, generator_bank=gen_s, stage2_verify=verify_s,
+                          anchors=anchor_s),
             windows_per_second=windows * streams / elapsed,
         )
 
