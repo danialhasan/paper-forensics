@@ -1405,9 +1405,10 @@ def discover_dataverse(
             break
         start = 0
         while yielded < limit and start < 1500:
+            file_filter = urllib.parse.quote(f'fileContentType:"{ctype}"')
             url = (
                 f"https://dataverse.harvard.edu/api/search?q={urllib.parse.quote(q)}"
-                f"&type=file&fq={urllib.parse.quote(f'fileContentType:\"{ctype}\"')}"
+                f"&type=file&fq={file_filter}"
                 f"&sort=date&order=desc&per_page=40&start={start}"
             )
             data, code, err = http.get_json(url, timeout=20)

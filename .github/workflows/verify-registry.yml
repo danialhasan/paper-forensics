@@ -35,7 +35,7 @@ jobs:
           python3 -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
       - name: Run unit and bit-exact PRNG regression suite
-        run: pytest -q tests/test_prng_forensics.py
+        run: python3 -m pytest -q
 
       - name: Validate registry schema, recipes, and generated REGISTRY.md
         run: python3 scripts/verify_registry.py --check-generated

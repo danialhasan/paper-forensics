@@ -1,8 +1,14 @@
 # Third-party publisher spreadsheets, HTML recipes, and API caches (re-fetch via scripts/fetch_fixtures.py)
-fixtures/*.xlsx
+*.pdf
+*.xls
+*.xlsx
 fixtures/null_controls/
 fixtures/recipes/
 results/triage_cache/
+results/v2_*/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 
 # Private responsible-disclosure correspondence and social drafts (never commit)
 disclosure/
